@@ -15,3 +15,9 @@ export function computed(style: string, prop: keyof CSSStyleDeclaration = 'backg
 	el.remove();
 	return v;
 }
+
+/** Moves keyboard focus onto `el` with real Tab presses (so :focus-visible applies). */
+export async function tabTo(el: Element, max = 5): Promise<void> {
+	const { userEvent } = await import('vitest/browser');
+	for (let i = 0; i < max && document.activeElement !== el; i++) await userEvent.keyboard('{Tab}');
+}
