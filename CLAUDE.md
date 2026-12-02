@@ -88,7 +88,7 @@ The total (value 28, bold) is the biggest thing on screen. The page title is sem
 **Charts:** series use the category colors (calm enough for charts). Pick the chart type for the context: bars or a pie/donut. Where both make sense, a small segmented toggle can switch between them.
 
 **Motion** (decided 2026-12-02; knobs are CSS variables in `theme.css`, tuned on `/motion`):
-- Ease everywhere: `cubic-bezier(0.16, 1, 0.3, 1)` (BR_Skins_Hub). `--motion-fast` 150ms, `--motion-slide` 180ms.
+- Ease: `cubic-bezier(0.16, 1, 0.3, 1)` (BR_Skins_Hub) for everything, **except small overlays opening** (dropdowns, popovers, fades in), which use `--motion-ease-in: cubic-bezier(0.5, 1, 0.89, 1)`. BR's ease is ~80% done after a quarter of 150ms, so openings looked instant (fixed 2026-12-02). `--motion-fast` 150ms, `--motion-slide` 180ms.
 - **Segmented toggle (tabs):** one selected background that slides and resizes to the clicked segment. A segment turning enabled/disabled fades its opacity over 150ms.
 - **Hover states (rows, buttons, sidebar):** instant. No motion.
 - **Modal, desktop:** starts at scale 0.95 and opacity 0.5, then grows to 1. **Phone:** a drawer that slides up from the bottom edge.

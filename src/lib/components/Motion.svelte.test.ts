@@ -91,6 +91,49 @@ describe('overlay motion', () => {
 	});
 });
 
+/**
+ * Freezes an element's animation at a quarter of its duration and reads how far it has gone.
+ * The enter must still be visibly moving there, not already mostly done in the first frames.
+ */
+function quarterway(el: Element, read: (style: CSSStyleDeclaration) => number) {
+	const a = el.getAnimations()[0];
+	a.pause();
+	a.currentTime = (a.effect!.getTiming().duration as number) / 4;
+	return read(getComputedStyle(el));
+}
+// inset(0 -48px calc(A% - Bpx)): A is the hidden share of the box, 100 → 0 as it grows
+const revealed = (s: CSSStyleDeclaration) => 1 - Number(/calc\(([\d.e-]+)%/.exec(s.clipPath)![1]) / 100;
+
+describe('enter motion is visible, not over in the first frame', () => {
+	it('the select list is less than 60% grown a quarter of the way in', async () => {
+		const s = await render(MotionFixture, {});
+		await s.getByRole('combobox', { name: 'Card' }).click();
+		await expect.element(page.getByRole('listbox')).toBeVisible();
+		expect(quarterway(contentOf('listbox'), revealed)).toBeLessThan(0.6);
+	});
+
+	it('a click popover is less than 60% faded in a quarter of the way in', async () => {
+		const s = await render(MotionFixture, {});
+		await s.getByRole('button', { name: 'Click popover' }).click();
+		await expect.element(page.getByText('clicked')).toBeVisible();
+		const el = page.getByText('clicked').element().closest('[data-state]')!;
+		expect(quarterway(el, (st) => Number(st.opacity))).toBeLessThan(0.6);
+	});
+
+	it('a hover popover has risen less than 60% of the way a quarter of the way in', async () => {
+		const s = await render(MotionFixture, {});
+		await s.getByRole('button', { name: 'Hover popover' }).hover();
+		await expect.element(page.getByText('hovered')).toBeVisible();
+		const el = page.getByText('hovered').element().closest('[data-state]') as HTMLElement;
+		// translate goes from 100% of its height to 0
+		const left = quarterway(el, (st) => {
+			const y = st.translate.split(' ')[1] ?? '0';
+			return y.endsWith('%') ? parseFloat(y) / 100 : parseFloat(y) / el.offsetHeight;
+		});
+		expect(1 - left).toBeLessThan(0.6);
+	});
+});
+
 describe('toast', () => {
 	it('keeps the default cursor and no text selection', async () => {
 		await render(MotionFixture, {});

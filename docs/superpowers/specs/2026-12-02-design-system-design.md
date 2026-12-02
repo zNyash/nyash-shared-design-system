@@ -174,7 +174,7 @@ Every value is a CSS variable in `theme.css` (`--motion-*`), so apps and the `/m
 | Everything else (pickers, autocomplete, backdrop) | quick fade |
 | Toast | no motion change; default cursor and no text selection |
 
-Ease: `cubic-bezier(0.16, 1, 0.3, 1)`. `prefers-reduced-motion: reduce` makes all of it near-instant.
+Ease: `cubic-bezier(0.16, 1, 0.3, 1)`, except small overlays opening (dropdowns, popovers, fade-ins), which use `--motion-ease-in: cubic-bezier(0.5, 1, 0.89, 1)` so the movement is visible instead of done in the first frame. `prefers-reduced-motion: reduce` makes all of it near-instant.
 
 ## 5. Package shape
 

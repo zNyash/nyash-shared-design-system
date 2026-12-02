@@ -26,11 +26,18 @@
 		{ name: '--motion-rise-opacity', label: 'Hover popover starts at opacity', min: 0, max: 1, step: 0.05, unit: '', value: 0.5 },
 		{ name: '--motion-rise-distance', label: 'Hover popover rises from (% of its height)', min: 0, max: 100, step: 5, unit: '%', value: 100 }
 	];
+	// How small overlays (dropdowns, popovers) move while opening. Closing always uses BR's ease.
+	const enterEases = [
+		{ value: 'cubic-bezier(0.5, 1, 0.89, 1)', label: 'Gentle (default)' },
+		{ value: 'cubic-bezier(0.33, 1, 0.68, 1)', label: 'Snappier' },
+		{ value: 'cubic-bezier(0.16, 1, 0.3, 1)', label: 'BR (pops in)' }
+	];
+	let enterEase = $state(enterEases[0].value);
 	let values = $state(Object.fromEntries(knobs.map((k) => [k.name, k.value])) as Record<string, number>);
 	let slowmo = $state(false);
 
 	const css = $derived(
-		`:root {\n${knobs.map((k) => `  ${k.name}: ${values[k.name]}${k.unit};`).join('\n')}\n}`
+		`:root {\n${knobs.map((k) => `  ${k.name}: ${values[k.name]}${k.unit};`).join('\n')}\n  --motion-ease-in: ${enterEase};\n}`
 	);
 
 	$effect(() => {
@@ -39,7 +46,11 @@
 			const v = values[k.name] * (slowmo && k.unit === 'ms' ? 5 : 1);
 			root.setProperty(k.name, `${v}${k.unit}`);
 		}
-		return () => knobs.forEach((k) => root.removeProperty(k.name));
+		root.setProperty('--motion-ease-in', enterEase);
+		return () => {
+			knobs.forEach((k) => root.removeProperty(k.name));
+			root.removeProperty('--motion-ease-in');
+		};
 	});
 
 	let kind = $state('expense');
@@ -71,6 +82,10 @@
 				</span>
 			</label>
 		{/each}
+		<div class="flex items-center justify-between gap-3 text-label text-muted">
+			<span class="truncate">Dropdowns and popovers open with</span>
+			<SegmentedToggle label="Opening ease" options={enterEases} bind:value={enterEase} />
+		</div>
 		<label class="flex items-center gap-2 text-label text-muted">
 			<input type="checkbox" bind:checked={slowmo} class="accent-accent" /> Slow motion (×5 durations, for checking)
 		</label>

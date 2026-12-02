@@ -45,6 +45,9 @@
 		--motion-fast: 150ms;
 		--motion-slide: 180ms;
 		--motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+		/* small overlays opening (dropdowns, popovers): BR's ease is ~80% done after a quarter of
+		   150ms, so they looked like they popped in. This ease-out spreads the movement out. */
+		--motion-ease-in: cubic-bezier(0.5, 1, 0.89, 1);
 		--motion-modal-scale: 0.95;
 		--motion-modal-opacity: 0.5;
 		--motion-rise-opacity: 0.5;
@@ -147,17 +150,17 @@
 	--text-overline--letter-spacing: 0.05em;
 
 	/* motion: `-in` runs on data-state=open, `-out` on data-state=closed (bits-ui waits for it) */
-	--animate-fade-in: nsds-fade-in var(--motion-fast) var(--motion-ease) backwards;
+	--animate-fade-in: nsds-fade-in var(--motion-fast) var(--motion-ease-in) backwards;
 	--animate-fade-out: nsds-fade-out var(--motion-fast) var(--motion-ease) forwards;
 	--animate-modal-in: nsds-modal-in var(--motion-fast) var(--motion-ease) backwards;
 	--animate-modal-out: nsds-modal-out var(--motion-fast) var(--motion-ease) forwards;
 	--animate-drawer-in: nsds-drawer-in var(--motion-slide) var(--motion-ease) backwards;
 	--animate-drawer-out: nsds-drawer-out var(--motion-slide) var(--motion-ease) forwards;
-	--animate-rise-in: nsds-rise-in var(--motion-fast) var(--motion-ease) backwards;
+	--animate-rise-in: nsds-rise-in var(--motion-fast) var(--motion-ease-in) backwards;
 	--animate-rise-out: nsds-fade-out var(--motion-fast) var(--motion-ease) forwards;
-	--animate-dropdown-in: nsds-dropdown-in var(--motion-fast) var(--motion-ease) backwards;
+	--animate-dropdown-in: nsds-dropdown-in var(--motion-fast) var(--motion-ease-in) backwards;
 	--animate-dropdown-out: nsds-dropdown-out var(--motion-fast) var(--motion-ease) forwards;
-	--animate-dropup-in: nsds-dropup-in var(--motion-fast) var(--motion-ease) backwards;
+	--animate-dropup-in: nsds-dropup-in var(--motion-fast) var(--motion-ease-in) backwards;
 	--animate-dropup-out: nsds-dropup-out var(--motion-fast) var(--motion-ease) forwards;
 
 	@keyframes nsds-fade-in {
