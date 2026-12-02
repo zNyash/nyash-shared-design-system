@@ -7,7 +7,9 @@
 	"files": [
 		"dist",
 		"!dist/**/*.test.*",
-		"!dist/**/*.spec.*"
+		"!dist/**/*.spec.*",
+		"!dist/test-utils.*",
+		"!dist/**/__fixtures__"
 	],
 	"type": "module",
 	"sideEffects": [
