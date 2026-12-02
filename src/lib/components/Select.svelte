@@ -43,7 +43,7 @@
 	<Select.Portal>
 		<Select.Content
 			sideOffset={4}
-			class="z-50 max-h-72 min-w-(--bits-select-anchor-width) rounded-container bg-layer-2 p-1 shadow-float outline-none"
+			class="z-50 max-h-72 min-w-(--bits-select-anchor-width) rounded-container bg-layer-2 p-1 shadow-float outline-none data-[side=bottom]:data-[state=open]:animate-dropdown-in data-[side=bottom]:data-[state=closed]:animate-dropdown-out data-[side=top]:data-[state=open]:animate-dropup-in data-[side=top]:data-[state=closed]:animate-dropup-out"
 		>
 			<Select.Viewport>
 				{#each items as item (item.value)}

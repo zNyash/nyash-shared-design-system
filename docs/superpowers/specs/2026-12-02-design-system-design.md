@@ -158,6 +158,24 @@ Mouse clicks and taps never leave a focus ring on buttons, rows or sidebar items
 - **Icons:** Lucide.
 - **Charts:** series use the category palette. Use bars or a pie/donut depending on context. Where both make sense, a small segmented toggle switches between them. Bars have square ends (radius 0).
 
+### 4.11 Motion (added after v1 review)
+
+Every value is a CSS variable in `theme.css` (`--motion-*`), so apps and the `/motion` page can tune them.
+
+| element | motion |
+|---|---|
+| Segmented toggle | one selected background slides and resizes to the clicked segment (`--motion-slide`, 180ms); enabled↔disabled fades opacity over 150ms |
+| Hover on rows, buttons, sidebar | instant |
+| Modal (desktop) | scale 0.95 → 1 and opacity 0.5 → 1, 150ms |
+| Modal (phone) | drawer slides up from the bottom edge |
+| Popover, click mode | fade |
+| Popover, hover mode | rises from below (100% of its height) with opacity 0.5 → 1, 150ms; closes 120ms after the pointer leaves |
+| Select, Menu | grow down (or up when flipped) from empty until every option shows |
+| Everything else (pickers, autocomplete, backdrop) | quick fade |
+| Toast | no motion change; default cursor and no text selection |
+
+Ease: `cubic-bezier(0.16, 1, 0.3, 1)`. `prefers-reduced-motion: reduce` makes all of it near-instant.
+
 ## 5. Package shape
 
 - **One repo** (this folder) containing a SvelteKit **library** project:

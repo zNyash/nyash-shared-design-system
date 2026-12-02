@@ -87,6 +87,17 @@ The total (value 28, bold) is the biggest thing on screen. The page title is sem
 
 **Charts:** series use the category colors (calm enough for charts). Pick the chart type for the context: bars or a pie/donut. Where both make sense, a small segmented toggle can switch between them.
 
+**Motion** (decided 2026-12-02; knobs are CSS variables in `theme.css`, tuned on `/motion`):
+- Ease everywhere: `cubic-bezier(0.16, 1, 0.3, 1)` (BR_Skins_Hub). `--motion-fast` 150ms, `--motion-slide` 180ms.
+- **Segmented toggle (tabs):** one selected background that slides and resizes to the clicked segment. A segment turning enabled/disabled fades its opacity over 150ms.
+- **Hover states (rows, buttons, sidebar):** instant. No motion.
+- **Modal, desktop:** starts at scale 0.95 and opacity 0.5, then grows to 1. **Phone:** a drawer that slides up from the bottom edge.
+- **Popover:** two modes. `click` fades in/out. `hover` rises into place from below (starts at opacity 0.5, never 0, and 100% of its height lower), and closes 120ms after the pointer leaves.
+- **Dropdowns (Select, Menu):** start empty and grow down (or up, if flipped) until all options show (clip-path reveal, so options never squash).
+- **Everything else** (date/month pickers, autocomplete list, backdrop): a quick fade.
+- **Toast:** default cursor, no text selection.
+- `prefers-reduced-motion` turns all of it down to ~instant.
+
 **Avoid the "AI look":** rounded corners and spacious padding.
 
 ## First app that will use it: installment tracker

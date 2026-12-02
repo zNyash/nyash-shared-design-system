@@ -1,5 +1,36 @@
 import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+/**
+ * Teaches tailwind-merge the theme's custom utilities. Without this it reads `text-body` as a
+ * color and drops it next to `text-muted`, losing the font size.
+ */
+const twMerge = extendTailwindMerge({
+	extend: {
+		theme: {
+			radius: ['control', 'container'],
+			shadow: ['float', 'bar', 'bar-up']
+		},
+		classGroups: {
+			'font-size': [
+				{
+					text: [
+						'page-title',
+						'section-title',
+						'card-title',
+						'value',
+						'value-sm',
+						'body',
+						'body-strong',
+						'label',
+						'caption',
+						'overline'
+					]
+				}
+			]
+		}
+	}
+});
 
 export function cn(...inputs: ClassValue[]): string {
 	return twMerge(clsx(inputs));

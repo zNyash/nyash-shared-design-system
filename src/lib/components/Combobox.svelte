@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fade } from 'svelte/transition';
 	import { above, LEVEL_BG } from '../level';
 	import { cn } from '../utils';
 
@@ -99,6 +100,7 @@
 	/>
 	{#if showing}
 		<ul
+			transition:fade={{ duration: 150 }}
 			id={listId}
 			role="listbox"
 			aria-label={label}

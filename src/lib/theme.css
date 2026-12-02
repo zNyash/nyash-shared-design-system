@@ -41,6 +41,16 @@
 		--success: oklch(75% var(--success-c) 150);
 		--on-success: oklch(16% 0.06 150);
 
+		/* motion knobs (tune them on /motion) */
+		--motion-fast: 150ms;
+		--motion-slide: 180ms;
+		--motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+		--motion-modal-scale: 0.95;
+		--motion-modal-opacity: 0.5;
+		--motion-rise-opacity: 0.5;
+		--motion-rise-distance: 100%;
+		--motion-hover-close-delay: 120ms;
+
 		/* category / chart palette: fixed hues, never follow --hue */
 		--cat-1: oklch(72% 0.12 25);
 		--cat-2: oklch(72% 0.12 70);
@@ -136,6 +146,95 @@
 	--text-overline--font-weight: 600;
 	--text-overline--letter-spacing: 0.05em;
 
+	/* motion: `-in` runs on data-state=open, `-out` on data-state=closed (bits-ui waits for it) */
+	--animate-fade-in: nsds-fade-in var(--motion-fast) var(--motion-ease) backwards;
+	--animate-fade-out: nsds-fade-out var(--motion-fast) var(--motion-ease) forwards;
+	--animate-modal-in: nsds-modal-in var(--motion-fast) var(--motion-ease) backwards;
+	--animate-modal-out: nsds-modal-out var(--motion-fast) var(--motion-ease) forwards;
+	--animate-drawer-in: nsds-drawer-in var(--motion-slide) var(--motion-ease) backwards;
+	--animate-drawer-out: nsds-drawer-out var(--motion-slide) var(--motion-ease) forwards;
+	--animate-rise-in: nsds-rise-in var(--motion-fast) var(--motion-ease) backwards;
+	--animate-rise-out: nsds-fade-out var(--motion-fast) var(--motion-ease) forwards;
+	--animate-dropdown-in: nsds-dropdown-in var(--motion-fast) var(--motion-ease) backwards;
+	--animate-dropdown-out: nsds-dropdown-out var(--motion-fast) var(--motion-ease) forwards;
+	--animate-dropup-in: nsds-dropup-in var(--motion-fast) var(--motion-ease) backwards;
+	--animate-dropup-out: nsds-dropup-out var(--motion-fast) var(--motion-ease) forwards;
+
+	@keyframes nsds-fade-in {
+		from {
+			opacity: 0;
+		}
+	}
+	@keyframes nsds-fade-out {
+		to {
+			opacity: 0;
+		}
+	}
+	/* desktop modal: starts slightly small and faded, never invisible */
+	@keyframes nsds-modal-in {
+		from {
+			opacity: var(--motion-modal-opacity);
+			scale: var(--motion-modal-scale);
+		}
+	}
+	@keyframes nsds-modal-out {
+		to {
+			opacity: 0;
+			scale: var(--motion-modal-scale);
+		}
+	}
+	/* phone modal: a drawer that slides up from the bottom edge */
+	@keyframes nsds-drawer-in {
+		from {
+			translate: 0 100%;
+		}
+	}
+	@keyframes nsds-drawer-out {
+		to {
+			translate: 0 100%;
+		}
+	}
+	/* hover popovers rise into place from below (BR Skins Hub values) */
+	@keyframes nsds-rise-in {
+		from {
+			opacity: var(--motion-rise-opacity);
+			translate: 0 var(--motion-rise-distance);
+		}
+	}
+	/* dropdowns: an empty box that grows down to fit its options (negative insets keep the shadow) */
+	@keyframes nsds-dropdown-in {
+		from {
+			clip-path: inset(0 -48px 100% -48px);
+		}
+		to {
+			clip-path: inset(0 -48px -48px -48px);
+		}
+	}
+	@keyframes nsds-dropdown-out {
+		from {
+			clip-path: inset(0 -48px -48px -48px);
+		}
+		to {
+			clip-path: inset(0 -48px 100% -48px);
+		}
+	}
+	@keyframes nsds-dropup-in {
+		from {
+			clip-path: inset(100% -48px 0 -48px);
+		}
+		to {
+			clip-path: inset(-48px -48px 0 -48px);
+		}
+	}
+	@keyframes nsds-dropup-out {
+		from {
+			clip-path: inset(-48px -48px 0 -48px);
+		}
+		to {
+			clip-path: inset(100% -48px 0 -48px);
+		}
+	}
+
 	--shadow-float: 0 8px 32px oklch(0% 0 0 / 0.6);
 	--shadow-bar: 0 1px 8px var(--crust);
 	--shadow-bar-up: 0 -1px 8px var(--crust);
@@ -150,6 +249,16 @@
 
 @utility tint-outline {
 	box-shadow: 0 0 0 1px oklch(from var(--c) l c h / 0.35);
+}
+
+/* Respect the OS "reduce motion" setting everywhere. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 1ms !important;
+		transition-duration: 1ms !important;
+	}
 }
 
 /* Keyboard focus only. Mouse clicks and taps never leave a ring. */

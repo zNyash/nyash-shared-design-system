@@ -52,7 +52,7 @@
 			<code class="w-12 font-mono text-[11px] text-text">{settings[s.key]}</code>
 		</label>
 	{/each}
-	<a href="/gallery" class="ml-auto text-label text-accent">Gallery →</a>
+	<a href="/motion" class="ml-auto text-label text-accent">Motion →</a><a href="/gallery" class="text-label text-accent">Gallery →</a>
 </div>
 
 <main class="mx-auto flex max-w-[1200px] flex-col gap-8 p-6">

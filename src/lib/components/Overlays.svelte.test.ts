@@ -8,6 +8,12 @@ afterEach(async () => {
 	await page.viewport(1024, 768);
 });
 
+/** Geometry is checked at rest, after the open animation finishes. */
+async function settled(el: Element) {
+	await Promise.all(el.getAnimations().map((a) => a.finished));
+	return (el as HTMLElement).getBoundingClientRect();
+}
+
 async function openModal() {
 	const s = await render(OverlayFixture, {});
 	await s.getByRole('button', { name: 'Open' }).click();
@@ -32,13 +38,14 @@ describe('Modal', () => {
 	it('is a bottom sheet on phones and centered on desktop', async () => {
 		await page.viewport(375, 700);
 		const { dialog } = await openModal();
-		const phone = (dialog.element() as HTMLElement).getBoundingClientRect();
+		const phone = await settled(dialog.element());
 		expect(Math.round(phone.bottom)).toBe(700);
 		expect(Math.round(phone.width)).toBe(375);
 		await userEvent.keyboard('{Escape}');
 		await page.viewport(1024, 768);
 		await page.getByRole('button', { name: 'Open' }).click();
-		const desk = (page.getByRole('dialog').element() as HTMLElement).getBoundingClientRect();
+		await expect.element(page.getByRole('dialog')).toBeVisible();
+		const desk = await settled(page.getByRole('dialog').element());
 		expect(Math.round(desk.bottom)).toBeLessThan(768);
 		expect(Math.round(desk.width)).toBe(440);
 	});

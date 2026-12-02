@@ -20,7 +20,9 @@
 
 <Dialog.Root bind:open onOpenChange={(o) => !o && onclose?.()}>
 	<Dialog.Portal>
-		<Dialog.Overlay class="fixed inset-0 z-50 bg-[oklch(0%_0_0/0.6)]" />
+		<Dialog.Overlay
+			class="fixed inset-0 z-50 bg-[oklch(0%_0_0/0.6)] data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in"
+		/>
 		<Dialog.Content
 			class={cn(
 				'fixed z-50 flex flex-col bg-layer-2 shadow-float outline-none',
@@ -28,6 +30,9 @@
 				'inset-x-0 bottom-0 max-h-[90dvh] rounded-t-container',
 				// desktop: centered dialog
 				'md:inset-auto md:top-1/2 md:left-1/2 md:max-h-[85dvh] md:w-[440px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-container',
+				// motion: drawer slides up on phones; desktop scales + fades in
+				'data-[state=open]:animate-drawer-in data-[state=closed]:animate-drawer-out',
+				'md:data-[state=open]:animate-modal-in md:data-[state=closed]:animate-modal-out',
 				className
 			)}
 		>
