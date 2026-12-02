@@ -6,3 +6,7 @@ export { cn } from './utils';
 
 export { default as Card } from './components/Card.svelte';
 export { default as Button } from './components/Button.svelte';
+export { default as Input } from './components/Input.svelte';
+export { default as Field } from './components/Field.svelte';
+export { default as NumberInput } from './components/NumberInput.svelte';
+export { default as SegmentedToggle } from './components/SegmentedToggle.svelte';

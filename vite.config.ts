@@ -20,6 +20,8 @@ export default defineConfig({
 			adapter: adapter()
 		})
 	],
+	// Svelte component libraries must not be pre-bundled, or they get their own copy of Svelte's runtime.
+	optimizeDeps: { exclude: ['bits-ui', 'svelte-sonner', '@lucide/svelte'] },
 	test: {
 		expect: { requireAssertions: true },
 		projects: [
