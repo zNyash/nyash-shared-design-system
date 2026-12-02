@@ -1,6 +1,6 @@
 # Nyash Shared Design System
 
-A reusable design system for most of the user's apps. **Status: implementing v1** (spec approved 2026-12-02). Mockups from the sessions are in `.superpowers/brainstorm/`.
+A reusable design system for most of the user's apps. **Status: v1 built** (2026-12-02) on branch `plan/design-system-v1`, waiting for the user's review of `/`, `/gallery` and `/demo` (`bun run dev`). Code lives in `src/lib`; README has the install steps. Mockups from the sessions are in `.superpowers/brainstorm/`.
 
 Stack for the apps that use it: SvelteKit + TypeScript. Web-first, packaged with Tauri 2 (Android/desktop), with a PWA as fallback. Style reference: `~/Projects/BR_Skins_Hub/src/routes/layout.css`.
 
@@ -110,4 +110,4 @@ The total (value 28, bold) is the biggest thing on screen. The page title is sem
 
 ## Next topics
 
-Build approach picked: **A, one shared package** (theme.css + Svelte 5 components on bits-ui + playground, installed as a git dependency). Spec approved 2026-12-02: `docs/superpowers/specs/2026-12-02-design-system-design.md`. Implementation plan: `docs/superpowers/plans/2026-12-02-design-system-v1.md` (branch `plan/design-system-v1`, being implemented natively: each task is tested and checked before the next). The currency input is ATM-style. Package slug: `nyash-shared-design-system`.
+Build approach picked: **A, one shared package** (theme.css + Svelte 5 components on bits-ui + playground, installed as a git dependency). Spec approved 2026-12-02: `docs/superpowers/specs/2026-12-02-design-system-design.md`. Implementation plan: `docs/superpowers/plans/2026-12-02-design-system-v1.md` (all 13 tasks done on branch `plan/design-system-v1`). The currency input is ATM-style. Package slug: `nyash-shared-design-system`.
