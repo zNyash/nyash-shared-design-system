@@ -33,9 +33,9 @@
 </script>
 
 <div class="flex flex-col gap-4">
-	<div class={cn('grid gap-2', compact ? 'grid-cols-2' : 'grid-cols-[1.4fr_1fr_1fr]')}>
+	<div class={cn('grid grid-cols-2 gap-2', !compact && 'md:grid-cols-[1.4fr_1fr_1fr]')}>
 		<StatTile
-			class={compact ? 'col-span-2' : ''}
+			class={cn('col-span-2', !compact && 'md:col-span-1')}
 			label="This statement · closes 10 Dec"
 			value="R$ 1.240,50"
 			size="lg"

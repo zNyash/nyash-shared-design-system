@@ -30,3 +30,8 @@ export { default as Combobox } from './components/Combobox.svelte';
 export { default as DatePicker } from './components/DatePicker.svelte';
 export { default as MonthPicker } from './components/MonthPicker.svelte';
 export { default as AppShell, type NavItem } from './components/AppShell.svelte';
+export * from './charts/donut';
+export { default as BarList } from './components/BarList.svelte';
+export { default as ColumnChart } from './components/ColumnChart.svelte';
+export { default as Donut } from './components/Donut.svelte';
+export { default as ChartToggle } from './components/ChartToggle.svelte';

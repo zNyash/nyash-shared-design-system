@@ -5,7 +5,21 @@
 	import Trash from '@lucide/svelte/icons/trash-2';
 	import TriangleAlert from '@lucide/svelte/icons/triangle-alert';
 	import X from '@lucide/svelte/icons/x';
+	import { CalendarDate } from '@internationalized/date';
+	import Ellipsis from '@lucide/svelte/icons/ellipsis';
 	import {
+		BarList,
+		ChartToggle,
+		ColumnChart,
+		Combobox,
+		DatePicker,
+		Donut,
+		Menu,
+		Modal,
+		MonthPicker,
+		Popover,
+		Select,
+		toast,
 		Badge,
 		Banner,
 		Button,
@@ -29,6 +43,18 @@
 	let pay = $state('credit');
 	let count = $state(10);
 	let cents = $state(124050);
+	let modalOpen = $state(false);
+	let bank = $state('nubank');
+	let where = $state('');
+	let day = $state<CalendarDate | undefined>(new CalendarDate(2026, 12, 2));
+	let month = $state<{ year: number; month: number } | undefined>({ year: 2026, month: 12 });
+	const cats: { label: string; value: number; tone: Tone }[] = [
+		{ label: 'Food', value: 612.4, tone: 'cat-1' },
+		{ label: 'Shopping', value: 389.9, tone: 'cat-6' },
+		{ label: 'Transport', value: 214.3, tone: 'cat-3' },
+		{ label: 'Bills', value: 180, tone: 'cat-5' }
+	];
+	const brl = (v: number) => `R$ ${v.toFixed(2).replace('.', ',')}`;
 </script>
 
 <svelte:head><title>Gallery · Nyash Shared Design System</title></svelte:head>
@@ -120,4 +146,49 @@
 		<Card><PageHeader title="Page header">{#snippet actions()}<Button variant="primary" icon={Plus}>New</Button>{/snippet}</PageHeader></Card>
 	{/snippet}
 	{@render section('Lists and layout', lists)}
+	{#snippet overlays()}
+		<div class="flex flex-wrap items-center gap-2">
+			<Button variant="primary" onclick={() => (modalOpen = true)}>Open modal (sheet on phones)</Button>
+			<Popover>
+				{#snippet trigger(props)}<Button {...props}>Popover</Button>{/snippet}
+				<p class="mb-2 text-body">Popover content sits on layer-2.</p>
+				<Card>Card inside → layer-3</Card>
+			</Popover>
+			<Menu items={[{ label: 'Edit', onSelect: () => {} }, { label: 'Delete', icon: Trash, tone: 'danger', onSelect: () => {} }]}>
+				{#snippet trigger(props)}<Button {...props} variant="ghost" iconOnly icon={Ellipsis} label="More" />{/snippet}
+			</Menu>
+			<div class="w-40"><Select label="Card" items={[{ value: 'nubank', label: 'Nubank' }, { value: 'inter', label: 'Inter' }]} bind:value={bank} /></div>
+			<Button onclick={() => toast('Saved iFood', { description: 'R$ 48,90 · Credit' })}>Toast</Button>
+		</div>
+		<Modal bind:open={modalOpen} title="New expense">
+			<Field label="Where">{#snippet children({ id })}<Input {id} placeholder="iFood" />{/snippet}</Field>
+			<Card>A card inside the modal is layer-3.</Card>
+			{#snippet footer()}<Button onclick={() => (modalOpen = false)}>Cancel</Button><Button variant="primary" onclick={() => (modalOpen = false)}>Save</Button>{/snippet}
+		</Modal>
+	{/snippet}
+	{@render section('Overlays', overlays)}
+
+	{#snippet pickers()}
+		<Card class="grid gap-3 md:grid-cols-3">
+			<Field label="Where (type “m” or “farm”)">{#snippet children({ id })}<Combobox {id} label="Where" suggestions={['iFood', 'Uber', 'Mercado Livre', 'Farmácia']} bind:value={where} />{/snippet}</Field>
+			<Field label="Purchased">{#snippet children({ id })}<DatePicker {id} label="Purchased" bind:value={day} />{/snippet}</Field>
+			<Field label="Statement">{#snippet children({ id })}<MonthPicker {id} label="Statement" bind:value={month} />{/snippet}</Field>
+		</Card>
+	{/snippet}
+	{@render section('Pickers', pickers)}
+
+	{#snippet charts()}
+		<div class="grid gap-3 md:grid-cols-2">
+			<Card>
+				<ChartToggle>
+					{#snippet children(mode)}
+						{#if mode === 'bars'}<BarList items={cats} format={brl} />{:else}<Donut items={cats}>{#snippet center()}<span class="text-value-sm">R$ 1.382</span>{/snippet}</Donut>{/if}
+					{/snippet}
+				</ChartToggle>
+			</Card>
+			<Card><ColumnChart format={brl} items={[{ label: 'Jan', value: 1240 }, { label: 'Feb', value: 1110 }, { label: 'Mar', value: 1020 }, { label: 'Apr', value: 830 }, { label: 'May', value: 640 }, { label: 'Jun', value: 380 }]} /></Card>
+		</div>
+		<p class="text-caption text-muted">The app shell (sidebar / tab bar / floating New) is shown live on the <a class="text-accent" href="/demo">demo page</a> and in the playground's frames.</p>
+	{/snippet}
+	{@render section('Charts and shell', charts)}
 </main>

@@ -2,13 +2,22 @@
 	import Copy from '@lucide/svelte/icons/copy';
 	import { applyTheme, Button, Card, DEFAULT_THEME, Input, StatTile, themeCss } from '#lib';
 	import Swatches from './_demo/Swatches.svelte';
-	import TrackerHome from './_demo/TrackerHome.svelte';
 
 	let settings = $state({ ...DEFAULT_THEME });
 	const css = $derived(themeCss(settings));
 	let copied = $state(false);
 
 	$effect(() => applyTheme(settings));
+
+	// The previews follow the sliders live.
+	let phone = $state<HTMLIFrameElement>();
+	let desktop = $state<HTMLIFrameElement>();
+	const frameSrc = `/demo?hue=${DEFAULT_THEME.hue}&step=${DEFAULT_THEME.step}&k=${DEFAULT_THEME.k}`;
+	function resync() {
+		const message = { type: 'nsds-theme', settings: { ...settings } };
+		for (const f of [phone, desktop]) f?.contentWindow?.postMessage(message, location.origin);
+	}
+	$effect(resync);
 
 	async function copy() {
 		await navigator.clipboard?.writeText(css).catch(() => {});
@@ -76,12 +85,25 @@
 	</section>
 
 	<section class="flex flex-col gap-3">
-		<h2 class="text-section-title">Installment tracker · Home</h2>
-		<div class="grid items-start gap-6 lg:grid-cols-[320px_1fr]">
-			<div class="h-[640px] w-[320px] overflow-auto rounded-container bg-surface p-3 ring-1 ring-layer-4">
-				<TrackerHome compact />
-			</div>
-			<TrackerHome />
+		<h2 class="text-section-title">Installment tracker</h2>
+		<p class="text-caption text-muted">
+			Real pages in frames, so phone and desktop layouts switch for real. Try New, the card picker, the ⋯ menu and Analytics.
+		</p>
+		<div class="flex flex-wrap items-start gap-6">
+			<iframe
+				bind:this={phone}
+				title="Phone preview"
+				src={frameSrc}
+				onload={resync}
+				class="h-[720px] w-[360px] shrink-0 rounded-container bg-surface ring-1 ring-layer-4"
+			></iframe>
+			<iframe
+				bind:this={desktop}
+				title="Desktop preview"
+				src={frameSrc}
+				onload={resync}
+				class="h-[720px] min-w-[800px] flex-1 rounded-container bg-surface ring-1 ring-layer-4"
+			></iframe>
 		</div>
 	</section>
 </main>
