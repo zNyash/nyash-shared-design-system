@@ -9,8 +9,8 @@
 
 <header
 	class={cn(
-		'sticky top-0 z-10 flex items-center justify-between gap-2 bg-surface px-4 py-2.5 shadow-bar',
-		'md:static md:px-0 md:py-0 md:shadow-none',
+		'sticky top-0 z-10 -mx-4 flex items-center justify-between gap-2 bg-surface px-4 py-2.5 shadow-bar',
+		'md:static md:mx-0 md:px-0 md:py-0 md:shadow-none',
 		className
 	)}
 >
