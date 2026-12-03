@@ -1,7 +1,4 @@
-export * from './theme/math';
-export * from './theme/tokens';
-export * from './theme/engine';
-export * from './theme/presets';
+export * from './theme';
 export * from './level';
 export * from './tone';
 export { cn } from './utils';
