@@ -1,6 +1,6 @@
 # Nyash Shared Design System
 
-A reusable design system for most of the user's apps. **Status: v1.1 (theming)** built 2026-12-03 on branch `plan/theming`: every visual value is a runtime token, `/` is a live theme editor, and apps can opt into a device theme picker. v1 was built 2026-12-02. Code lives in `src/lib`; README has the install and theming steps. Mockups from the sessions are in `.superpowers/brainstorm/`. The repo is public; the package name may change later (it only appears in `package.json` and the docs).
+A reusable design system for most of the user's apps. **Status: v1.1 (theming)** built 2026-12-03 and merged into `main`: every visual value is a runtime token, `/` is a live theme editor, and apps can opt into a device theme picker. v1 was built 2026-12-02. Code lives in `src/lib`; README has the install and theming steps. Mockups from the sessions are in `.superpowers/brainstorm/`. The repo is public; the package name may change later (it only appears in `package.json` and the docs).
 
 Stack for the apps that use it: SvelteKit + TypeScript. Web-first, packaged with Tauri 2 (Android/desktop), with a PWA as fallback. Style reference: `~/Projects/BR_Skins_Hub/src/routes/layout.css`.
 
