@@ -1,6 +1,6 @@
 # Nyash Shared Design System
 
-A reusable design system for most of the user's apps. **Status: v1 built** (2026-12-02) on branch `plan/design-system-v1`, waiting for the user's review of `/`, `/gallery` and `/demo` (`bun run dev`). Code lives in `src/lib`; README has the install steps. Mockups from the sessions are in `.superpowers/brainstorm/`.
+A reusable design system for most of the user's apps. **Status: v1.1 (theming)** built 2026-12-03 on branch `plan/theming`: every visual value is a runtime token, `/` is a live theme editor, and apps can opt into a device theme picker. v1 was built 2026-12-02. Code lives in `src/lib`; README has the install and theming steps. Mockups from the sessions are in `.superpowers/brainstorm/`. The repo is public; the package name may change later (it only appears in `package.json` and the docs).
 
 Stack for the apps that use it: SvelteKit + TypeScript. Web-first, packaged with Tauri 2 (Android/desktop), with a PWA as fallback. Style reference: `~/Projects/BR_Skins_Hub/src/routes/layout.css`.
 
@@ -9,7 +9,7 @@ Stack for the apps that use it: SvelteKit + TypeScript. Web-first, packaged with
 **Theme:** dark mode only, never light. One primary `--hue` drives everything.
 
 **Layers:** crust, surface, layer-1 … layer-5
-- `L = 12% + step × n` (n = 0 crust … 6 layer-5)
+- `L = base + step × n` (base 12% by default, n = 0 crust … 6 layer-5). `--base` is a knob too.
 - `C = L × k`, with a single knob **k = 0.0011** (the chroma multiplier, the same as BR_Skins_Hub). It's linear, and can be tuned per app. This replaced the earlier `min(L × 0.0015, 0.030)` cap, which looked too saturated on cards (round 13).
 - **Step and k are per-app knobs.** The system default is step 5 / k 0.0011. **The installment tracker uses step 6 / k 0.0013.**
 - **Tuning playground (required deliverable):** the design system must ship a ready page with hue, step and k sliders that shows every layer, nested components, the sidebar, lists and overlays. The user tunes step and k there before starting each app (like brainstorm rounds 13–14).
@@ -22,7 +22,7 @@ Stack for the apps that use it: SvelteKit + TypeScript. Web-first, packaged with
   - **Selected sidebar item = layer-1** (two steps above crust), so it's clearly brighter than static things in the sidebar (e.g. the "closes in N days" card on surface).
 - **List rows:** 6px top/bottom and 8px left/right padding, with a -8px side margin so the text stays aligned with the card while the hover background bleeds past it. 2px radius on hover.
 - **Page background = `surface`**, not crust. Cards sit one step up (layer-1), so they stay close to the page. The layer step does the separating; there are no rings. `crust` is one step *below* the surface, for recessed chrome (sidebar, bottom tab bar, top header strip). Never use crust as the page.
-- Text `oklch(92% 0.02 H)`, muted `oklch(70% 0.03 H)`.
+- Text `oklch(92% 0.02 H)`, muted `oklch(70% 0.03 H)` (variable `--text-muted`; the Tailwind class is still `text-muted`).
 
 **Accent:** `oklch(75% 0.16 H)`, with text on it at `oklch(16% 0.06 H)`. Primary buttons never get a ring. Their hover is `filter: brightness(0.85)`.
 
@@ -53,6 +53,13 @@ Stack for the apps that use it: SvelteKit + TypeScript. Web-first, packaged with
 - `--shadow-float: 0 8px 32px oklch(0% 0 0 / 0.6)`: anything floating (popovers, selects, dropdowns, toasts, bottom sheets, the floating New button, floating action bars).
 - `--shadow-bar: 0 1px 8px var(--crust)`: sticky headers. The bottom tab bar uses the same shadow pointing up (`0 -1px 8px`).
 - Cards and tiles get no shadow; the layers do that job.
+
+**Tokens and theming** (decided 2026-12-03, spec `docs/superpowers/specs/2026-12-03-theming-design.md`):
+- Every visual value is a CSS variable that can change at runtime. Raw tokens live on `:root` in `theme.css`; Tailwind's `@theme inline` only references them (a raw name must never equal a Tailwind theme name, or it points at itself). `src/lib/theme/tokens.ts` lists them all with defaults.
+- Groups: knobs (`--hue --step --k --base`), colors (`--crust --surface --layer-1…5 --text --text-muted --accent --on-accent`), shape and size (`--small-radius --control-radius --container-radius --control-height --control-py --control-px --card-padding --row-py --row-px`), text (scale `--text-<style>-size/-line-height/-weight`; roles `button input option tab badge title subtitle`, each following a scale step). Status colors, category colors and motion are never themed.
+- A theme is an object (`Theme`: knobs, accent, exact colors). `resolveTheme` turns it into variables. Presets live in `src/lib/theme/presets.ts` and set **colors only**.
+- Each app pastes a block from the editor (only tokens that differ from defaults) as its look. The picker (`createThemeStore` + `<ThemeSettings />` + `themeScript(key)` in `app.html`) is opt-in; the store saves the resolved variables so the pre-paint script has no theme logic.
+- Gaps/spacing are not tokens yet. Idea for later: Tailwind's `--spacing` could be a single spacing-base knob.
 
 **Font:** Inter, with tabular figures for numbers.
 
@@ -121,4 +128,4 @@ The total (value 28, bold) is the biggest thing on screen. The page title is sem
 
 ## Next topics
 
-Build approach picked: **A, one shared package** (theme.css + Svelte 5 components on bits-ui + playground, installed as a git dependency). Spec approved 2026-12-02: `docs/superpowers/specs/2026-12-02-design-system-design.md`. Implementation plan: `docs/superpowers/plans/2026-12-02-design-system-v1.md` (all 13 tasks done on branch `plan/design-system-v1`). The currency input is ATM-style. Package slug: `nyash-shared-design-system`.
+Theming plan: `docs/superpowers/plans/2026-12-03-theming.md` (motion switch to shadcn's animations is its last task). Build approach picked: **A, one shared package** (theme.css + Svelte 5 components on bits-ui + playground, installed as a git dependency). Spec approved 2026-12-02: `docs/superpowers/specs/2026-12-02-design-system-design.md`. Implementation plan: `docs/superpowers/plans/2026-12-02-design-system-v1.md` (all 13 tasks done on branch `plan/design-system-v1`). The currency input is ATM-style. Package slug: `nyash-shared-design-system`.
