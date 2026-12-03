@@ -1,18 +1,19 @@
 <script lang="ts">
 	import Copy from '@lucide/svelte/icons/copy';
-	import { applyTheme, Button, Card, DEFAULT_THEME, Input, StatTile, themeCss } from '#lib';
+	import { applyVars, Button, Card, DEFAULT_KNOBS, Input, resolveTheme, StatTile } from '#lib';
 	import Swatches from './_demo/Swatches.svelte';
 
-	let settings = $state({ ...DEFAULT_THEME });
-	const css = $derived(themeCss(settings));
+	let settings = $state({ ...DEFAULT_KNOBS });
+	const vars = $derived(resolveTheme({ id: 'edit', label: 'Edit', knobs: settings }));
+	const css = $derived(`:root {\n${Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}`);
 	let copied = $state(false);
 
-	$effect(() => applyTheme(settings));
+	$effect(() => applyVars(vars));
 
 	// The previews follow the sliders live.
 	let phone = $state<HTMLIFrameElement>();
 	let desktop = $state<HTMLIFrameElement>();
-	const frameSrc = `/demo?hue=${DEFAULT_THEME.hue}&step=${DEFAULT_THEME.step}&k=${DEFAULT_THEME.k}`;
+	const frameSrc = `/demo?hue=${DEFAULT_KNOBS.hue}&step=${DEFAULT_KNOBS.step}&k=${DEFAULT_KNOBS.k}`;
 	function resync() {
 		const message = { type: 'nsds-theme', settings: { ...settings } };
 		for (const f of [phone, desktop]) f?.contentWindow?.postMessage(message, location.origin);

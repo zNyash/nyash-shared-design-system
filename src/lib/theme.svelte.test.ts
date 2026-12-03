@@ -1,11 +1,11 @@
 import '../app.css';
 import { afterEach, describe, expect, it } from 'vitest';
-import { applyTheme } from './theme/apply';
-import { DEFAULT_THEME } from './theme/math';
+import { applyVars, resolveTheme, type Knobs } from './theme/engine';
 import { computed, parseOklch } from './test-utils';
 import { TOKENS } from './theme/tokens';
 
 const root = document.documentElement;
+const applyTheme = (knobs: Partial<Knobs>) => applyVars(resolveTheme({ id: 'test', label: 'Test', knobs }));
 const probe = (name: string, value: string) => {
 	const el = document.createElement('div');
 	el.style.setProperty('--probe', value);
@@ -24,7 +24,7 @@ const styled = (className: string) => {
 const SET = ['--base', '--control-radius', '--text-body-strong-size', '--text-button-size'];
 
 afterEach(() => {
-	applyTheme(DEFAULT_THEME);
+	applyVars({});
 	for (const n of SET) root.style.removeProperty(n);
 });
 

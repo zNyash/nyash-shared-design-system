@@ -1,12 +1,3 @@
-/** The three per-app knobs. Every color in the system is derived from them. */
-export interface ThemeSettings {
-	hue: number;
-	step: number;
-	k: number;
-}
-
-export const DEFAULT_THEME: ThemeSettings = { hue: 250, step: 5, k: 0.0011 };
-
 export const LAYER_NAMES = [
 	'crust',
 	'surface',
@@ -41,23 +32,4 @@ export function hueDistance(a: number, b: number): number {
 export function statusChroma(primaryHue: number, statusHue: number): number {
 	const d = hueDistance(primaryHue, statusHue);
 	return 0.16 + 0.02 * Math.max(0, 1 - d / 30);
-}
-
-const fmt = (n: number) => Number(n.toFixed(3)).toString();
-
-export function themeVars(s: ThemeSettings): Record<string, string> {
-	return {
-		'--hue': String(s.hue),
-		'--step': String(s.step),
-		'--k': String(s.k),
-		'--danger-c': fmt(statusChroma(s.hue, STATUS_HUES.danger)),
-		'--warning-c': fmt(statusChroma(s.hue, STATUS_HUES.warning)),
-		'--success-c': fmt(statusChroma(s.hue, STATUS_HUES.success))
-	};
-}
-
-/** The `:root` block an app pastes into its CSS. */
-export function themeCss(s: ThemeSettings): string {
-	const lines = Object.entries(themeVars(s)).map(([k, v]) => `  ${k}: ${v};`);
-	return `:root {\n${lines.join('\n')}\n}`;
 }

@@ -3,9 +3,7 @@ import {
 	hueDistance,
 	layerChroma,
 	layerLightness,
-	statusChroma,
-	themeCss,
-	themeVars
+	statusChroma
 } from './math';
 
 describe('layers', () => {
@@ -36,23 +34,5 @@ describe('statusChroma', () => {
 		expect(statusChroma(55, 25)).toBeCloseTo(0.16);
 		expect(statusChroma(355, 25)).toBeCloseTo(0.16);
 		expect(statusChroma(250, 150)).toBeCloseTo(0.16);
-	});
-});
-
-describe('themeVars / themeCss', () => {
-	it('emits the knobs and boosted status chroma', () => {
-		expect(themeVars({ hue: 150, step: 6, k: 0.0013 })).toEqual({
-			'--hue': '150',
-			'--step': '6',
-			'--k': '0.0013',
-			'--danger-c': '0.16',
-			'--warning-c': '0.16',
-			'--success-c': '0.18'
-		});
-	});
-	it('formats a :root block', () => {
-		expect(themeCss({ hue: 250, step: 6, k: 0.0013 })).toBe(
-			':root {\n  --hue: 250;\n  --step: 6;\n  --k: 0.0013;\n  --danger-c: 0.16;\n  --warning-c: 0.16;\n  --success-c: 0.16;\n}'
-		);
 	});
 });

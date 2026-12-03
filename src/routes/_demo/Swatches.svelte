@@ -7,11 +7,11 @@
 		layerLightness,
 		STATUS_HUES,
 		statusChroma,
-		type ThemeSettings,
+		type Knobs,
 		type Tone
 	} from '#lib';
 
-	let { settings }: { settings: ThemeSettings } = $props();
+	let { settings }: { settings: Knobs } = $props();
 
 	const fix = (n: number, d = 3) => Number(n.toFixed(d));
 	const statuses = Object.entries(STATUS_HUES) as [keyof typeof STATUS_HUES, number][];
@@ -26,7 +26,7 @@
 				style:background="var(--{name})"
 			>
 				<span class="text-text">{name}</span>
-				<span>L{fix(layerLightness(n, settings.step), 1)} C{fix(layerChroma(n, settings.step, settings.k), 4)}</span>
+				<span>L{fix(layerLightness(n, settings.step, settings.base), 1)} C{fix(layerChroma(n, settings.step, settings.k, settings.base), 4)}</span>
 			</div>
 		{/each}
 	</div>

@@ -6,16 +6,17 @@
 	import Settings from '@lucide/svelte/icons/settings';
 	import Trash from '@lucide/svelte/icons/trash-2';
 	import { page } from '$app/state';
-	import { applyTheme, AppShell, Button, Card, DEFAULT_THEME, Menu, PageHeader, Select, type ThemeSettings } from '#lib';
+	import { applyVars, AppShell, Button, Card, DEFAULT_KNOBS, Menu, PageHeader, resolveTheme, Select, type Knobs } from '#lib';
 	import Analytics from '../_demo/Analytics.svelte';
 	import NewEntry from '../_demo/NewEntry.svelte';
 	import TrackerHome from '../_demo/TrackerHome.svelte';
 
 	// The playground drives this page (inside an iframe) through ?hue=&step=&k= and postMessage.
-	function fromUrl(): ThemeSettings {
+	const applyTheme = (knobs: Knobs) => applyVars(resolveTheme({ id: 'demo', label: 'Demo', knobs }));
+	function fromUrl(): Knobs {
 		const q = page.url.searchParams;
-		const n = (k: keyof ThemeSettings) => (q.has(k) ? Number(q.get(k)) : DEFAULT_THEME[k]);
-		return { hue: n('hue'), step: n('step'), k: n('k') };
+		const n = (k: keyof Knobs) => (q.has(k) ? Number(q.get(k)) : DEFAULT_KNOBS[k]);
+		return { hue: n('hue'), step: n('step'), k: n('k'), base: n('base') };
 	}
 
 	$effect(() => {

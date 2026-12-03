@@ -2,7 +2,6 @@ import '../app.css';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import Playground from './+page.svelte';
-import { themeCss } from '#lib';
 
 function slide(el: Element, value: string) {
 	const input = el as HTMLInputElement;
@@ -15,9 +14,9 @@ describe('tuning playground', () => {
 		const s = await render(Playground, {});
 		slide(s.getByRole('slider', { name: 'Step' }).element(), '6');
 		slide(s.getByRole('slider', { name: 'Chroma k' }).element(), '0.0013');
-		await expect
-			.element(s.getByTestId('theme-css'))
-			.toHaveTextContent(themeCss({ hue: 250, step: 6, k: 0.0013 }), { normalizeWhitespace: false });
+		const css = () => s.getByTestId('theme-css').element().textContent ?? '';
+		await expect.poll(css).toContain('--step: 6;');
+		expect(css()).toContain('--k: 0.0013;');
 		expect(document.documentElement.style.getPropertyValue('--step')).toBe('6');
 		expect(document.documentElement.style.getPropertyValue('--k')).toBe('0.0013');
 	});
