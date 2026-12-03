@@ -8,6 +8,8 @@
 	import { CalendarDate } from '@internationalized/date';
 	import Ellipsis from '@lucide/svelte/icons/ellipsis';
 	import {
+		createThemeStore,
+		ThemeSettings,
 		BarList,
 		ChartToggle,
 		ColumnChart,
@@ -55,6 +57,8 @@
 		{ label: 'Bills', value: 180, tone: 'cat-5' }
 	];
 	const brl = (v: number) => `R$ ${v.toFixed(2).replace('.', ',')}`;
+	// Picking a theme here recolors the gallery (saved in this browser only).
+	const theme = createThemeStore({ key: 'nsds.gallery.theme' });
 </script>
 
 <svelte:head><title>Gallery · Nyash Shared Design System</title></svelte:head>
@@ -191,4 +195,12 @@
 		<p class="text-caption text-muted">The app shell (sidebar / tab bar / floating New) is shown live on the <a class="text-accent" href="/demo">demo page</a> and in the playground's frames.</p>
 	{/snippet}
 	{@render section('Charts and shell', charts)}
+
+	{#snippet themeSettings()}
+		<Card class="flex max-w-md flex-col gap-3">
+			<h3 class="text-card-title">Theme</h3>
+			<ThemeSettings {theme} />
+		</Card>
+	{/snippet}
+	{@render section('Theme settings', themeSettings)}
 </main>

@@ -34,3 +34,4 @@ export { default as BarList } from './components/BarList.svelte';
 export { default as ColumnChart } from './components/ColumnChart.svelte';
 export { default as Donut } from './components/Donut.svelte';
 export { default as ChartToggle } from './components/ChartToggle.svelte';
+export { default as ThemeSettings } from './components/ThemeSettings.svelte';
