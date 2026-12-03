@@ -22,13 +22,13 @@ export const STATUS_HUES = { danger: 25, warning: 85, success: 150 } as const;
 export const CATEGORY_HUES = [25, 70, 110, 155, 200, 245, 290, 335] as const;
 
 /** Lightness of layer n, in percent. */
-export function layerLightness(n: number, step: number): number {
-	return 12 + step * n;
+export function layerLightness(n: number, step: number, base = 12): number {
+	return base + step * n;
 }
 
 /** Chroma of layer n: lightness (as a number) times k. */
-export function layerChroma(n: number, step: number, k: number): number {
-	return layerLightness(n, step) * k;
+export function layerChroma(n: number, step: number, k: number, base = 12): number {
+	return layerLightness(n, step, base) * k;
 }
 
 /** Shortest distance between two hues on the color wheel, 0…180. */

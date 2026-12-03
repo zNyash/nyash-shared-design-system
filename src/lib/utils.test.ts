@@ -15,4 +15,10 @@ describe('cn', () => {
 		expect(cn('shadow-float', 'shadow-none')).toBe('shadow-none');
 		expect(cn('rounded-control', 'rounded-container')).toBe('rounded-container');
 	});
+
+	it('knows the text roles and the small radius', () => {
+		expect(cn('text-button', 'text-muted')).toBe('text-button text-muted');
+		expect(cn('text-body', 'text-subtitle')).toBe('text-subtitle');
+		expect(cn('rounded-small', 'rounded-control')).toBe('rounded-control');
+	});
 });

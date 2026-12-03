@@ -12,6 +12,7 @@ describe('layers', () => {
 	it('lightness steps from 12', () => {
 		expect(layerLightness(0, 6)).toBe(12);
 		expect(layerLightness(6, 6)).toBe(48);
+		expect(layerLightness(1, 6, 20)).toBe(26);
 	});
 	it('chroma is lightness times k', () => {
 		expect(layerChroma(2, 6, 0.0013)).toBeCloseTo(0.0312, 6);

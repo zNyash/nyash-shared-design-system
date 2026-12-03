@@ -8,7 +8,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
 const twMerge = extendTailwindMerge({
 	extend: {
 		theme: {
-			radius: ['control', 'container'],
+			radius: ['small', 'control', 'container'],
 			shadow: ['float', 'bar', 'bar-up']
 		},
 		classGroups: {
@@ -24,7 +24,14 @@ const twMerge = extendTailwindMerge({
 						'body-strong',
 						'label',
 						'caption',
-						'overline'
+						'overline',
+						'button',
+						'input',
+						'option',
+						'tab',
+						'badge',
+						'title',
+						'subtitle'
 					]
 				}
 			]
