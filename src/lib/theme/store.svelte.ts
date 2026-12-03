@@ -97,6 +97,16 @@ export function parseChoice(raw: string | null, presets: readonly Theme[], appKn
 	return choice;
 }
 
+/** The variable names in a saved value, whatever its shape (for clearing what the pre-paint script set). */
+function savedNames(raw: string | null): string[] {
+	try {
+		const vars = raw ? JSON.parse(raw)?.vars : null;
+		return vars && typeof vars === 'object' ? Object.keys(vars).filter((k) => k.startsWith('--')) : [];
+	} catch {
+		return [];
+	}
+}
+
 function localStorageAt(key: string): ThemeStorage {
 	return {
 		load: () => localStorage.getItem(key),
@@ -168,9 +178,11 @@ export function createThemeStore(opts: ThemeStoreOptions): ThemeStore {
 	}
 
 	if (browser) {
+		const raw = storage.load();
+		// The pre-paint script applied whatever was saved, which may include names this version no longer sets.
+		for (const name of savedNames(raw)) document.documentElement.style.removeProperty(name);
 		applyVars({});
 		appKnobs = readKnobs();
-		const raw = storage.load();
 		choice = parseChoice(raw, presets, appKnobs);
 		commit(raw);
 	}

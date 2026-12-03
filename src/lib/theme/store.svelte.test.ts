@@ -117,4 +117,12 @@ describe('theme store with bad saved values', () => {
 		expect(() => theme.set('gruvbox-material')).not.toThrow();
 		expect(inline('--surface')).toBe('#32302f');
 	});
+
+	it('clears saved variables the library no longer sets', () => {
+		document.documentElement.style.setProperty('--muted', 'red'); // what the pre-paint script applied
+		const raw = { v: 1, id: 'gruvbox-material', vars: { '--muted': 'red', '--surface': '#32302f' } };
+		createThemeStore({ key: KEY, storage: memory(JSON.stringify(raw)) });
+		expect(inline('--muted')).toBe('');
+		expect(inline('--surface')).toBe('#32302f');
+	});
 });

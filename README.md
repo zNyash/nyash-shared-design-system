@@ -81,7 +81,7 @@ Apply the saved theme before the page draws: paste the output of `themeScript('a
 
 ```html
 <script>
-	(function(){try{var s=JSON.parse(localStorage.getItem("app.theme"));if(!s||typeof s.vars!=='object'||!s.vars)return;var r=document.documentElement;for(var k in s.vars)r.style.setProperty(k,String(s.vars[k]));}catch(e){}})();
+	(function(){try{var s=JSON.parse(localStorage.getItem("app.theme"));if(!s||typeof s.vars!=='object'||!s.vars)return;var r=document.documentElement;for(var k in s.vars)if(k.slice(0,2)==='--')r.style.setProperty(k,String(s.vars[k]));}catch(e){}})();
 </script>
 ```
 

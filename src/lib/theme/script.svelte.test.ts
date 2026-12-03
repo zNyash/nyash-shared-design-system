@@ -8,6 +8,7 @@ const run = () => new Function(themeScript(KEY))();
 afterEach(() => {
 	localStorage.removeItem(KEY);
 	document.documentElement.style.removeProperty('--surface');
+	document.documentElement.style.removeProperty('color');
 });
 
 describe('themeScript', () => {
@@ -27,5 +28,12 @@ describe('themeScript', () => {
 		localStorage.setItem(KEY, 'nope');
 		expect(run).not.toThrow();
 		expect(inline('--surface')).toBe('');
+	});
+
+	it('only applies custom properties', () => {
+		localStorage.setItem(KEY, JSON.stringify({ v: 1, id: 'x', vars: { color: 'red', '--surface': 'blue' } }));
+		run();
+		expect(document.documentElement.style.getPropertyValue('color')).toBe('');
+		expect(inline('--surface')).toBe('blue');
 	});
 });
