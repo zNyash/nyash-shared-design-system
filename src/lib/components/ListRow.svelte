@@ -39,7 +39,7 @@
 	const interactive = $derived(Boolean(href || onclick));
 	const classes = $derived(
 		cn(
-			'-mx-2 grid w-[calc(100%+16px)] grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-2 rounded-control px-2 py-1.5 text-left',
+			'-mx-(--row-px) grid w-[calc(100%+2*var(--row-px))] grid-cols-[var(--control-height)_minmax(0,1fr)_auto] items-center gap-2 rounded-control px-(--row-px) py-(--row-py) text-left',
 			!icon && 'grid-cols-[minmax(0,1fr)_auto]',
 			interactive && cn('cursor-pointer outline-none focus-ring', hover),
 			ring && 'ring-1 ring-layer-5',
@@ -53,7 +53,7 @@
 		<span
 			aria-hidden="true"
 			class={cn(
-				'flex size-7 items-center justify-center rounded-none text-[12px] font-bold',
+				'flex size-(--control-height) items-center justify-center rounded-small text-[12px] font-bold',
 				TONE_TINT[tone]
 			)}
 		>
@@ -66,8 +66,8 @@
 		</span>
 	{/if}
 	<span class="flex min-w-0 flex-col">
-		<span class="truncate text-body text-text">{title}</span>
-		{#if caption}<span class="truncate text-caption text-muted">{caption}</span>{/if}
+		<span class="truncate text-title text-text">{title}</span>
+		{#if caption}<span class="truncate text-subtitle text-muted">{caption}</span>{/if}
 	</span>
 	<span class="flex items-center gap-2">
 		{#if amount}<span class="text-body-strong whitespace-nowrap">{amount}</span>{/if}

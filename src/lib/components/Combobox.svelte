@@ -94,7 +94,7 @@
 		onblur={() => (open = false)}
 		{onkeydown}
 		class={cn(
-			'h-7 w-full min-w-0 rounded-control px-2.5 text-body text-text outline-none placeholder:text-muted hover:ring-1 hover:ring-accent focus:ring-1 focus:ring-accent',
+			'h-(--control-height) w-full min-w-0 rounded-control px-(--control-px) text-input text-text outline-none placeholder:text-muted hover:ring-1 hover:ring-accent focus:ring-1 focus:ring-accent',
 			LEVEL_BG[own]
 		)}
 	/>
@@ -116,7 +116,7 @@
 					onmousedown={(e) => e.preventDefault()}
 					onclick={() => choose(s)}
 					class={cn(
-						'flex h-7 cursor-pointer items-center truncate rounded-control px-2 text-body text-text hover:bg-layer-3',
+						'flex h-(--control-height) cursor-pointer items-center truncate rounded-control px-(--row-px) text-option text-text hover:bg-layer-3',
 						i === active && 'bg-layer-3'
 					)}
 				>

@@ -31,7 +31,7 @@
 		{id}
 		aria-label={label}
 		class={cn(
-			'flex h-7 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-control px-2.5 text-body outline-none hover:ring-1 hover:ring-accent focus-visible:ring-1 focus-visible:ring-accent data-[state=open]:ring-1 data-[state=open]:ring-accent',
+			'flex h-(--control-height) w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-control px-(--control-px) text-input outline-none hover:ring-1 hover:ring-accent focus-visible:ring-1 focus-visible:ring-accent data-[state=open]:ring-1 data-[state=open]:ring-accent',
 			LEVEL_BG[own],
 			selected ? 'text-text' : 'text-muted',
 			className
@@ -50,7 +50,7 @@
 					<Select.Item
 						value={item.value}
 						label={item.label}
-						class="flex h-7 cursor-pointer items-center justify-between gap-2 rounded-control px-2 text-body text-text outline-none select-none data-highlighted:bg-layer-3"
+						class="flex h-(--control-height) cursor-pointer items-center justify-between gap-2 rounded-control px-(--row-px) text-option text-text outline-none select-none data-highlighted:bg-layer-3"
 					>
 						{#snippet children({ selected })}
 							{item.label}

@@ -22,10 +22,10 @@
 	{#each sorted as item (item.label)}
 		<div data-bar-row={item.label} class="grid grid-cols-[minmax(0,110px)_1fr_auto] items-center gap-2">
 			<span class="flex min-w-0 items-center gap-1.5 text-body">
-				<span aria-hidden="true" class={cn('size-2 shrink-0 rounded-none', TONE_BG[item.tone])}></span>
+				<span aria-hidden="true" class={cn('size-2 shrink-0 rounded-small', TONE_BG[item.tone])}></span>
 				<span class="truncate">{item.label}</span>
 			</span>
-			<span class={cn('h-1.5 overflow-hidden rounded-none', track)}>
+			<span class={cn('h-1.5 overflow-hidden rounded-small', track)}>
 				<span
 					data-bar-fill
 					class={cn('block h-full', TONE_BG[item.tone])}

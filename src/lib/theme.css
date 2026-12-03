@@ -97,9 +97,9 @@
 		--text-option-size: var(--text-body-size);
 		--text-option-line-height: var(--text-body-line-height);
 		--text-option-weight: var(--text-body-weight);
-		--text-tab-size: var(--text-body-size);
-		--text-tab-line-height: var(--text-body-line-height);
-		--text-tab-weight: var(--text-body-weight);
+		--text-tab-size: var(--text-body-strong-size);
+		--text-tab-line-height: var(--text-body-strong-line-height);
+		--text-tab-weight: var(--text-body-strong-weight);
 		--text-badge-size: 11px;
 		--text-badge-line-height: 14px;
 		--text-badge-weight: 600;

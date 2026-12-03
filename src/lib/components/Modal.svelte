@@ -42,7 +42,7 @@
 					<Dialog.Title class="truncate text-section-title">{title}</Dialog.Title>
 					<Button variant="ghost" iconOnly icon={X} label="Close" onclick={() => (open = false)} />
 				</div>
-				<div class="flex min-h-0 flex-1 flex-col gap-3 overflow-auto p-3">
+				<div class="flex min-h-0 flex-1 flex-col gap-3 overflow-auto p-(--card-padding)">
 					{@render children()}
 				</div>
 				{#if footer}

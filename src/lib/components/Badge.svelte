@@ -11,7 +11,7 @@
 
 <span
 	class={cn(
-		'inline-flex h-[18px] shrink-0 items-center rounded-none px-1.5 text-[11px] leading-[14px] font-semibold whitespace-nowrap',
+		'inline-flex h-[18px] shrink-0 items-center rounded-small px-1.5 text-badge whitespace-nowrap',
 		TONE_TINT[tone],
 		className
 	)}

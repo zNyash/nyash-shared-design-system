@@ -34,7 +34,7 @@
 				<DropdownMenu.Item
 					onSelect={item.onSelect}
 					class={cn(
-						'flex h-7 cursor-pointer items-center gap-2 rounded-control px-2 text-body outline-none select-none data-highlighted:bg-layer-3',
+						'flex h-(--control-height) cursor-pointer items-center gap-2 rounded-control px-(--row-px) text-option outline-none select-none data-highlighted:bg-layer-3',
 						item.tone === 'danger' ? 'text-danger' : 'text-text'
 					)}
 				>

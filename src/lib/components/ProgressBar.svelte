@@ -23,7 +23,7 @@
 	aria-valuemin={0}
 	aria-valuemax={100}
 	aria-valuenow={pct}
-	class={cn('h-1 w-full overflow-hidden rounded-none', LEVEL_BG[own], className)}
+	class={cn('h-1 w-full overflow-hidden rounded-small', LEVEL_BG[own], className)}
 >
 	<div class={cn('h-full', TONE_BG[tone])} style:width="{pct}%"></div>
 </div>

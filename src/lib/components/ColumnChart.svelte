@@ -28,7 +28,7 @@
 			<div
 				role="img"
 				aria-label="{item.label}: {format ? format(item.value) : item.value}"
-				class={cn('flex-1 rounded-none', i === highlight ? 'bg-accent' : bar)}
+				class={cn('flex-1 rounded-small', i === highlight ? 'bg-accent' : bar)}
 				style:height="{max > 0 ? (Math.max(0, item.value) / max) * 100 : 0}%"
 			></div>
 		{/each}

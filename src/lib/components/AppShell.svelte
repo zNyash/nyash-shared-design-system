@@ -42,7 +42,7 @@
 		href={item.href}
 		aria-current={active ? 'page' : undefined}
 		class={cn(
-			'flex h-7 min-w-0 items-center gap-2 rounded-control px-2 text-body font-medium outline-none focus-ring',
+			'flex h-(--control-height) min-w-0 items-center gap-2 rounded-control px-(--row-px) text-tab outline-none focus-ring',
 			active
 				? 'bg-layer-1 text-text shadow-[inset_2px_0_0_var(--color-accent)]'
 				: 'text-muted hover:bg-surface hover:text-text'

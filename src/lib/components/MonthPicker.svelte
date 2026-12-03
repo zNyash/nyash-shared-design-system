@@ -64,7 +64,7 @@
 			type="button"
 			aria-label={display ? `${label}, ${display}` : label}
 			class={cn(
-				'flex h-7 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-control px-2.5 text-body outline-none hover:ring-1 hover:ring-accent focus-visible:ring-1 focus-visible:ring-accent',
+				'flex h-(--control-height) w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-control px-(--control-px) text-input outline-none hover:ring-1 hover:ring-accent focus-visible:ring-1 focus-visible:ring-accent',
 				LEVEL_BG[own],
 				display ? 'text-text' : 'text-muted',
 				className
@@ -88,7 +88,7 @@
 				onclick={() => pick(i + 1)}
 				aria-pressed={selected}
 				class={cn(
-					'h-7 cursor-pointer rounded-control text-body outline-none focus-ring',
+					'h-(--control-height) cursor-pointer rounded-control text-option outline-none focus-ring',
 					selected ? 'bg-accent font-semibold text-on-accent' : 'text-text hover:bg-layer-3'
 				)}
 			>

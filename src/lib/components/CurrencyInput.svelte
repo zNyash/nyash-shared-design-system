@@ -78,7 +78,7 @@
 	onfocus={(e) => caretToEnd(e.currentTarget)}
 	onclick={(e) => caretToEnd(e.currentTarget)}
 	class={cn(
-		'h-7 w-full min-w-0 rounded-control px-2.5 text-right text-body text-text outline-none',
+		'h-(--control-height) w-full min-w-0 rounded-control px-(--control-px) text-right text-input text-text outline-none',
 		LEVEL_BG[own],
 		invalid ? 'ring-1 ring-danger' : 'hover:ring-1 hover:ring-accent focus:ring-1 focus:ring-accent',
 		className

@@ -37,7 +37,7 @@
 
 <div
 	class={cn(
-		'inline-flex h-7 items-center rounded-control hover:ring-1 hover:ring-accent focus-within:ring-1 focus-within:ring-accent',
+		'inline-flex h-(--control-height) items-center rounded-control hover:ring-1 hover:ring-accent focus-within:ring-1 focus-within:ring-accent',
 		LEVEL_BG[own],
 		className
 	)}
@@ -52,7 +52,7 @@
 		{max}
 		value={value}
 		onchange={commit}
-		class="w-10 [appearance:textfield] bg-transparent text-center text-body text-text outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+		class="w-10 [appearance:textfield] bg-transparent text-center text-input text-text outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
 	/>
 	<Button variant="ghost" iconOnly icon={Plus} label="Increase" onclick={() => (value = clamp(value + 1))} />
 </div>

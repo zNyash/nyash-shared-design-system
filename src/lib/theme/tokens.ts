@@ -62,7 +62,7 @@ const ROLE_STYLE: Record<(typeof TEXT_ROLES)[number], (typeof TEXT_STYLES)[numbe
 	button: 'body-strong',
 	input: 'body',
 	option: 'body',
-	tab: 'body',
+	tab: 'body-strong',
 	badge: [11, 14, 600],
 	title: 'body',
 	subtitle: 'caption'

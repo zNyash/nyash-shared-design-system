@@ -36,7 +36,7 @@
 		bind:value
 		aria-invalid={invalid || undefined}
 		class={cn(
-			'h-7 w-full min-w-0 rounded-control px-2.5 text-body text-text outline-none placeholder:text-muted',
+			'h-(--control-height) w-full min-w-0 rounded-control px-(--control-px) text-input text-text outline-none placeholder:text-muted',
 			LEVEL_BG[own],
 			Icon && 'pl-8',
 			invalid

@@ -36,7 +36,7 @@
 			: ''
 	);
 	const navButton =
-		'flex size-7 cursor-pointer items-center justify-center rounded-control text-muted outline-none hover:bg-layer-3 hover:text-text focus-ring';
+		'flex size-(--control-height) cursor-pointer items-center justify-center rounded-control text-muted outline-none hover:bg-layer-3 hover:text-text focus-ring';
 </script>
 
 <Popover bind:open class="p-2">
@@ -47,7 +47,7 @@
 			type="button"
 			aria-label={display ? `${label}, ${display}` : label}
 			class={cn(
-				'flex h-7 w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-control px-2.5 text-body outline-none hover:ring-1 hover:ring-accent focus-visible:ring-1 focus-visible:ring-accent',
+				'flex h-(--control-height) w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-control px-(--control-px) text-input outline-none hover:ring-1 hover:ring-accent focus-visible:ring-1 focus-visible:ring-accent',
 				LEVEL_BG[own],
 				display ? 'text-text' : 'text-muted',
 				className
@@ -77,7 +77,7 @@
 					<Calendar.GridHead>
 						<Calendar.GridRow class="flex">
 							{#each weekdays as day (day)}
-								<Calendar.HeadCell class="w-7 text-center text-caption text-muted">
+								<Calendar.HeadCell class="w-(--control-height) text-center text-caption text-muted">
 									{day.slice(0, 2)}
 								</Calendar.HeadCell>
 							{/each}
@@ -89,7 +89,7 @@
 								{#each week as date (date.toString())}
 									<Calendar.Cell {date} month={month.value} class="p-0">
 										<Calendar.Day
-											class="flex size-7 cursor-pointer items-center justify-center rounded-control text-body text-text outline-none select-none hover:bg-layer-3 focus-ring data-disabled:pointer-events-none data-outside-month:text-muted/50 data-selected:bg-accent data-selected:font-semibold data-selected:text-on-accent data-today:underline data-today:underline-offset-2"
+											class="flex size-(--control-height) cursor-pointer items-center justify-center rounded-control text-option text-text outline-none select-none hover:bg-layer-3 focus-ring data-disabled:pointer-events-none data-outside-month:text-muted/50 data-selected:bg-accent data-selected:font-semibold data-selected:text-on-accent data-today:underline data-today:underline-offset-2"
 										/>
 									</Calendar.Cell>
 								{/each}

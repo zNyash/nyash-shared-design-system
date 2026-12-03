@@ -17,7 +17,7 @@
 <div
 	role="status"
 	class={cn(
-		'flex items-start gap-2 rounded-control px-2.5 py-2 tint-outline',
+		'flex items-start gap-2 rounded-control px-(--control-px) py-2 tint-outline',
 		TONE_TINT[tone],
 		className
 	)}

@@ -22,7 +22,7 @@
 	class={cn(
 		LEVEL_BG[level],
 		'rounded-container',
-		padded && 'p-3',
+		padded && 'p-(--card-padding)',
 		ring && 'ring-1 ring-layer-5 hover:ring-accent',
 		className
 	)}

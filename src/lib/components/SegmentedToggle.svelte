@@ -84,7 +84,7 @@
 			value={option.value}
 			disabled={option.disabled}
 			class={cn(
-				'relative cursor-pointer rounded-control px-2.5 py-[3px] text-body font-medium outline-none focus-ring',
+				'relative cursor-pointer rounded-control px-(--control-px) py-[3px] text-tab outline-none focus-ring',
 				'transition-[opacity,color] duration-(--motion-fast) ease-(--motion-ease) disabled:cursor-default disabled:opacity-50',
 				option.value === value ? 'text-text' : 'text-muted hover:text-text'
 			)}

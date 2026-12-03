@@ -52,8 +52,8 @@
 
 	const classes = $derived(
 		cn(
-			'inline-flex cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-control text-body font-medium outline-none transition-[background-color,filter] duration-100 focus-ring hit-area',
-			iconOnly ? 'size-7' : 'px-2.5 py-[5px]',
+			'inline-flex cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-control text-button outline-none transition-[background-color,filter] duration-100 focus-ring hit-area',
+			iconOnly ? 'size-(--control-height)' : 'min-h-(--control-height) px-(--control-px) py-(--control-py)',
 			variants[variant],
 			disabled && 'pointer-events-none opacity-50',
 			className
