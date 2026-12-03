@@ -67,6 +67,8 @@ import { createThemeStore } from 'nyash-shared-design-system/theme';
 export const theme = createThemeStore({ key: 'app.theme' }); // a key unique to the app
 ```
 
+Import that file in the root `+layout.svelte` (`import '$lib/theme.svelte';`) so the store runs on every page and refreshes a saved theme after a library update, not only on Settings.
+
 ```svelte
 <!-- Settings page -->
 <Card class="flex flex-col gap-3">
