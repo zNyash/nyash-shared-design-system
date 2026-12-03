@@ -100,11 +100,12 @@
 	/>
 	{#if showing}
 		<ul
-			transition:fade={{ duration: 150 }}
+			out:fade={{ duration: 150 }}
 			id={listId}
+			data-side="bottom"
 			role="listbox"
 			aria-label={label}
-			class="absolute top-full z-50 mt-1 w-full rounded-container bg-layer-2 p-1 shadow-float"
+			class="pop-from-side absolute top-full z-50 mt-1 w-full origin-top animate-pop-in rounded-container bg-layer-2 p-1 shadow-float"
 		>
 			{#each matches as s, i (s)}
 				<!-- Keyboard is handled on the input (aria-activedescendant); options are click targets. -->

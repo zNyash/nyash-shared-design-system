@@ -46,91 +46,83 @@ describe('SegmentedToggle motion', () => {
 	});
 });
 
-describe('overlay motion', () => {
-	it('desktop modal scales and fades in', async () => {
+/** Freezes an element's first animation at `fraction` of its duration and reads its style. */
+function at(el: Element, fraction: number) {
+	const a = el.getAnimations()[0];
+	a.pause();
+	a.currentTime = (a.effect!.getTiming().duration as number) * fraction;
+	return getComputedStyle(el);
+}
+const duration = (el: Element) => el.getAnimations()[0].effect!.getTiming().duration;
+
+/** shadcn's floating content: starts invisible, at 95%, and 8px toward its trigger. */
+const FROM: Record<string, string> = { bottom: '0px -8px', top: '0px 8px', left: '8px 0px', right: '-8px 0px' };
+function expectPopIn(el: Element) {
+	expect(anim(el)).toBe('nsds-pop-in');
+	expect(duration(el)).toBe(150);
+	const start = at(el, 0);
+	expect(Number(start.opacity)).toBe(0);
+	expect(start.scale).toBe('0.95');
+	expect(start.translate).toBe(FROM[el.getAttribute('data-side') ?? 'bottom']);
+}
+
+describe('overlay motion (shadcn)', () => {
+	it('desktop modal fades and zooms in from 95% over 200ms', async () => {
 		const s = await render(MotionFixture, {});
 		await s.getByRole('button', { name: 'Open' }).click();
 		await expect.element(page.getByRole('dialog')).toBeVisible();
-		expect(anim(page.getByRole('dialog').element())).toBe('nsds-modal-in');
+		const el = page.getByRole('dialog').element();
+		expect(anim(el)).toBe('nsds-modal-in');
+		expect(duration(el)).toBe(200);
+		const start = at(el, 0);
+		expect(Number(start.opacity)).toBe(0);
+		expect(start.scale).toBe('0.95');
 	});
 
-	it('phone modal is a drawer that slides up', async () => {
+	it('phone modal is a drawer that slides up with the vaul curve over 500ms', async () => {
 		await page.viewport(375, 700);
 		const s = await render(MotionFixture, {});
 		await s.getByRole('button', { name: 'Open' }).click();
 		await expect.element(page.getByRole('dialog')).toBeVisible();
-		expect(anim(page.getByRole('dialog').element())).toBe('nsds-drawer-in');
+		const el = page.getByRole('dialog').element();
+		expect(anim(el)).toBe('nsds-drawer-in');
+		expect(duration(el)).toBe(500);
+		expect(getComputedStyle(el).animationTimingFunction).toBe('cubic-bezier(0.32, 0.72, 0, 1)');
 	});
 
-	it('select list grows down from the trigger', async () => {
+	it('the select list pops in from the trigger', async () => {
 		const s = await render(MotionFixture, {});
 		await s.getByRole('combobox', { name: 'Card' }).click();
 		await expect.element(page.getByRole('listbox')).toBeVisible();
-		expect(anim(contentOf('listbox'))).toBe('nsds-dropdown-in');
+		expectPopIn(contentOf('listbox'));
 	});
 
-	it('menu grows down too', async () => {
+	it('the menu pops in too', async () => {
 		const s = await render(MotionFixture, {});
 		await s.getByRole('button', { name: 'Actions' }).click();
 		await expect.element(page.getByRole('menu')).toBeVisible();
-		expect(anim(page.getByRole('menu').element())).toBe('nsds-dropdown-in');
+		expectPopIn(page.getByRole('menu').element());
 	});
 
-	it('a click popover fades in', async () => {
+	it('a click popover pops in', async () => {
 		const s = await render(MotionFixture, {});
 		await s.getByRole('button', { name: 'Click popover' }).click();
 		await expect.element(page.getByText('clicked')).toBeVisible();
-		expect(anim(page.getByText('clicked').element().closest('[data-state]')!)).toBe('nsds-fade-in');
+		expectPopIn(page.getByText('clicked').element().closest('[data-state]')!);
 	});
 
-	it('a hover popover opens on hover and rises into place', async () => {
+	it('a hover popover opens on hover and pops in the same way', async () => {
 		const s = await render(MotionFixture, {});
 		await s.getByRole('button', { name: 'Hover popover' }).hover();
 		await expect.element(page.getByText('hovered')).toBeVisible();
-		expect(anim(page.getByText('hovered').element().closest('[data-state]')!)).toBe('nsds-rise-in');
+		expectPopIn(page.getByText('hovered').element().closest('[data-state]')!);
 	});
-});
 
-/**
- * Freezes an element's animation at a quarter of its duration and reads how far it has gone.
- * The enter must still be visibly moving there, not already mostly done in the first frames.
- */
-function quarterway(el: Element, read: (style: CSSStyleDeclaration) => number) {
-	const a = el.getAnimations()[0];
-	a.pause();
-	a.currentTime = (a.effect!.getTiming().duration as number) / 4;
-	return read(getComputedStyle(el));
-}
-// inset(0 -48px calc(A% - Bpx)): A is the hidden share of the box, 100 → 0 as it grows
-const revealed = (s: CSSStyleDeclaration) => 1 - Number(/calc\(([\d.e-]+)%/.exec(s.clipPath)![1]) / 100;
-
-describe('enter motion is visible, not over in the first frame', () => {
-	it('the select list is less than 60% grown a quarter of the way in', async () => {
+	it('floating content is still fading in a quarter of the way through', async () => {
 		const s = await render(MotionFixture, {});
 		await s.getByRole('combobox', { name: 'Card' }).click();
 		await expect.element(page.getByRole('listbox')).toBeVisible();
-		expect(quarterway(contentOf('listbox'), revealed)).toBeLessThan(0.6);
-	});
-
-	it('a click popover is less than 60% faded in a quarter of the way in', async () => {
-		const s = await render(MotionFixture, {});
-		await s.getByRole('button', { name: 'Click popover' }).click();
-		await expect.element(page.getByText('clicked')).toBeVisible();
-		const el = page.getByText('clicked').element().closest('[data-state]')!;
-		expect(quarterway(el, (st) => Number(st.opacity))).toBeLessThan(0.6);
-	});
-
-	it('a hover popover has risen less than 60% of the way a quarter of the way in', async () => {
-		const s = await render(MotionFixture, {});
-		await s.getByRole('button', { name: 'Hover popover' }).hover();
-		await expect.element(page.getByText('hovered')).toBeVisible();
-		const el = page.getByText('hovered').element().closest('[data-state]') as HTMLElement;
-		// translate goes from 100% of its height to 0
-		const left = quarterway(el, (st) => {
-			const y = st.translate.split(' ')[1] ?? '0';
-			return y.endsWith('%') ? parseFloat(y) / 100 : parseFloat(y) / el.offsetHeight;
-		});
-		expect(1 - left).toBeLessThan(0.6);
+		expect(Number(at(contentOf('listbox'), 0.25).opacity)).toBeLessThan(0.6);
 	});
 });
 

@@ -19,25 +19,18 @@
 
 	// Every knob is a CSS variable from theme.css; this page writes them on :root live.
 	const knobs = [
-		{ name: '--motion-fast', label: 'Fast (fades, modal, dropdowns, hover popover)', min: 50, max: 400, step: 10, unit: 'ms', value: 150 },
-		{ name: '--motion-slide', label: 'Slide (toggle indicator, phone drawer)', min: 50, max: 500, step: 10, unit: 'ms', value: 180 },
-		{ name: '--motion-modal-scale', label: 'Modal starts at scale', min: 0.8, max: 1, step: 0.01, unit: '', value: 0.95 },
-		{ name: '--motion-modal-opacity', label: 'Modal starts at opacity', min: 0, max: 1, step: 0.05, unit: '', value: 0.5 },
-		{ name: '--motion-rise-opacity', label: 'Hover popover starts at opacity', min: 0, max: 1, step: 0.05, unit: '', value: 0.5 },
-		{ name: '--motion-rise-distance', label: 'Hover popover rises from (% of its height)', min: 0, max: 100, step: 5, unit: '%', value: 100 }
+		{ name: '--motion-fast', label: 'Fast (popovers, menus, selects, fades)', min: 50, max: 400, step: 10, unit: 'ms', value: 150 },
+		{ name: '--motion-dialog', label: 'Dialog (desktop modal)', min: 50, max: 500, step: 10, unit: 'ms', value: 200 },
+		{ name: '--motion-drawer', label: 'Drawer (phone modal)', min: 100, max: 800, step: 10, unit: 'ms', value: 500 },
+		{ name: '--motion-slide', label: 'Toggle indicator', min: 50, max: 500, step: 10, unit: 'ms', value: 180 },
+		{ name: '--motion-zoom', label: 'Starts at scale', min: 0.8, max: 1, step: 0.01, unit: '', value: 0.95 },
+		{ name: '--motion-offset', label: 'Slides in from (px)', min: 0, max: 24, step: 1, unit: 'px', value: 8 }
 	];
-	// How small overlays (dropdowns, popovers) move while opening. Closing always uses BR's ease.
-	const enterEases = [
-		{ value: 'cubic-bezier(0.5, 1, 0.89, 1)', label: 'Gentle (default)' },
-		{ value: 'cubic-bezier(0.33, 1, 0.68, 1)', label: 'Snappier' },
-		{ value: 'cubic-bezier(0.16, 1, 0.3, 1)', label: 'BR (pops in)' }
-	];
-	let enterEase = $state(enterEases[0].value);
 	let values = $state(Object.fromEntries(knobs.map((k) => [k.name, k.value])) as Record<string, number>);
 	let slowmo = $state(false);
 
 	const css = $derived(
-		`:root {\n${knobs.map((k) => `  ${k.name}: ${values[k.name]}${k.unit};`).join('\n')}\n  --motion-ease-in: ${enterEase};\n}`
+		`:root {\n${knobs.map((k) => `  ${k.name}: ${values[k.name]}${k.unit};`).join('\n')}\n}`
 	);
 
 	$effect(() => {
@@ -46,10 +39,8 @@
 			const v = values[k.name] * (slowmo && k.unit === 'ms' ? 5 : 1);
 			root.setProperty(k.name, `${v}${k.unit}`);
 		}
-		root.setProperty('--motion-ease-in', enterEase);
 		return () => {
 			knobs.forEach((k) => root.removeProperty(k.name));
-			root.removeProperty('--motion-ease-in');
 		};
 	});
 
@@ -67,9 +58,9 @@
 	<div class="flex items-end justify-between gap-4">
 		<div>
 			<h1 class="text-page-title">Motion</h1>
-			<p class="text-caption text-muted">Real components. Drag the knobs, try each one, then copy the block into theme.css or an app.</p>
+			<p class="text-caption text-muted">Real components with shadcn's animations. Drag the knobs, try each one, then copy the block into theme.css.</p>
 		</div>
-		<nav class="flex gap-3 text-label"><a class="text-accent" href="/">Tuning</a><a class="text-accent" href="/gallery">Gallery</a></nav>
+		<nav class="flex gap-3 text-label"><a class="text-accent" href="/">Theme editor</a><a class="text-accent" href="/gallery">Gallery</a></nav>
 	</div>
 
 	<Card class="grid gap-x-6 gap-y-2 md:grid-cols-2">
@@ -82,10 +73,6 @@
 				</span>
 			</label>
 		{/each}
-		<div class="flex items-center justify-between gap-3 text-label text-muted">
-			<span class="truncate">Dropdowns and popovers open with</span>
-			<SegmentedToggle label="Opening ease" options={enterEases} bind:value={enterEase} />
-		</div>
 		<label class="flex items-center gap-2 text-label text-muted">
 			<input type="checkbox" bind:checked={slowmo} class="accent-accent" /> Slow motion (×5 durations, for checking)
 		</label>
@@ -103,7 +90,7 @@
 
 	<section class="flex flex-col gap-3">
 		<h2 class="text-section-title">Modal</h2>
-		<p class="text-caption text-muted">Desktop: scales and fades in. Make the window narrower than 768px to see the phone drawer slide up.</p>
+		<p class="text-caption text-muted">Desktop: fades and zooms in from 95% (200ms). Make the window narrower than 768px to see the phone drawer slide up (500ms).</p>
 		<div><Button variant="primary" onclick={() => (open = true)}>Open modal</Button></div>
 		<Modal bind:open title="New expense">
 			<Field label="Where">{#snippet children({ id })}<Input {id} placeholder="iFood" />{/snippet}</Field>
@@ -113,7 +100,7 @@
 
 	<section class="flex flex-col gap-3">
 		<h2 class="text-section-title">Dropdowns</h2>
-		<p class="text-caption text-muted">Start empty and grow down until every option fits.</p>
+		<p class="text-caption text-muted">Fade and zoom in from 95%, sliding 8px from the trigger.</p>
 		<div class="flex flex-wrap items-center gap-2">
 			<div class="w-40"><Select label="Card" items={[{ value: 'nubank', label: 'Nubank' }, { value: 'inter', label: 'Inter' }, { value: 'c6', label: 'C6 Bank' }]} bind:value={bank} /></div>
 			<Menu items={[{ label: 'Edit', onSelect: () => {} }, { label: 'Duplicate', onSelect: () => {} }, { label: 'Delete', icon: Trash, tone: 'danger', onSelect: () => {} }]}>
@@ -124,7 +111,7 @@
 
 	<section class="flex flex-col gap-3">
 		<h2 class="text-section-title">Popovers</h2>
-		<p class="text-caption text-muted">Click mode fades. Hover mode rises into place from below and closes 120ms after you leave.</p>
+		<p class="text-caption text-muted">Both modes fade and zoom in from the trigger. Hover mode closes 120ms after you leave.</p>
 		<div class="flex flex-wrap items-center gap-2">
 			<Popover>
 				{#snippet trigger(props)}<Button {...props}>Click me</Button>{/snippet}
@@ -139,7 +126,7 @@
 	</section>
 
 	<section class="flex flex-col gap-3">
-		<h2 class="text-section-title">Everything else: a quick fade</h2>
+		<h2 class="text-section-title">Autocomplete and toast</h2>
 		<div class="flex flex-wrap items-end gap-2">
 			<div class="w-56"><Combobox label="Where" placeholder="Type m or farm" suggestions={['iFood', 'Uber', 'Mercado Livre', 'Farmácia']} bind:value={where} /></div>
 			<Button onclick={() => toast('Saved iFood', { description: 'R$ 48,90 · Credit' })}>Toast</Button>

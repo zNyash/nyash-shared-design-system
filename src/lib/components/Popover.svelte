@@ -36,7 +36,7 @@
 			<LinkPreview.Content
 				sideOffset={4}
 				{align}
-				class={cn(base, 'data-[state=closed]:animate-rise-out data-[state=open]:animate-rise-in', className)}
+				class={cn(base, 'pop-from-side origin-(--bits-link-preview-content-transform-origin) data-[state=open]:animate-pop-in data-[state=closed]:animate-pop-out', className)}
 			>
 				<Level level={3}>{@render children()}</Level>
 			</LinkPreview.Content>
@@ -51,7 +51,7 @@
 			<Popover.Content
 				sideOffset={4}
 				{align}
-				class={cn(base, 'data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in', className)}
+				class={cn(base, 'pop-from-side origin-(--bits-popover-content-transform-origin) data-[state=open]:animate-pop-in data-[state=closed]:animate-pop-out', className)}
 			>
 				<Level level={3}>{@render children()}</Level>
 			</Popover.Content>

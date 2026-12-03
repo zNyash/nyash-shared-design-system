@@ -94,14 +94,13 @@ The total (value 28, bold) is the biggest thing on screen. The page title is sem
 
 **Charts:** series use the category colors (calm enough for charts). Pick the chart type for the context: bars or a pie/donut. Where both make sense, a small segmented toggle can switch between them.
 
-**Motion** (decided 2026-12-02; knobs are CSS variables in `theme.css`, tuned on `/motion`):
-- Ease: `cubic-bezier(0.16, 1, 0.3, 1)` (BR_Skins_Hub) for everything, **except small overlays opening** (dropdowns, popovers, fades in), which use `--motion-ease-in: cubic-bezier(0.5, 1, 0.89, 1)`. BR's ease is ~80% done after a quarter of 150ms, so openings looked instant (fixed 2026-12-02). `--motion-fast` 150ms, `--motion-slide` 180ms.
-- **Segmented toggle (tabs):** one selected background that slides and resizes to the clicked segment. A segment turning enabled/disabled fades its opacity over 150ms.
+**Motion** (switched to shadcn's animations 2026-12-03; knobs are CSS variables in `theme.css`, tuned on `/motion`). Motion belongs to the library and is never themed per app.
+- Ease: `ease` (`--motion-ease`) for everything except the phone drawer. `--motion-fast` 150ms, `--motion-dialog` 200ms, `--motion-drawer` 500ms, `--motion-zoom` 0.95, `--motion-offset` 0.5rem.
+- **Floating content** (Select, Menu, both Popover modes, date/month pickers, the autocomplete list): fades in from 0 and zooms from 0.95, sliding 0.5rem in from the trigger's side (`pop-from-side` utility, scaling from bits-ui's transform origin). Closing fades out and zooms to 0.95.
+- **Modal, desktop:** fades in and zooms from 0.95 over 200ms; the backdrop fades. **Phone:** a drawer that slides up from the bottom edge over 500ms with vaul's curve `cubic-bezier(0.32, 0.72, 0, 1)`.
+- **Popover:** `click` and `hover` modes animate the same; hover closes 120ms after the pointer leaves.
+- **Segmented toggle (tabs):** ours, not shadcn's: one selected background that slides and resizes to the clicked segment (`--motion-slide` 180ms). A segment turning enabled/disabled fades its opacity over 150ms.
 - **Hover states (rows, buttons, sidebar):** instant. No motion.
-- **Modal, desktop:** starts at scale 0.95 and opacity 0.5, then grows to 1. **Phone:** a drawer that slides up from the bottom edge.
-- **Popover:** two modes. `click` fades in/out. `hover` rises into place from below (starts at opacity 0.5, never 0, and 100% of its height lower), and closes 120ms after the pointer leaves.
-- **Dropdowns (Select, Menu):** start empty and grow down (or up, if flipped) until all options show (clip-path reveal, so options never squash).
-- **Everything else** (date/month pickers, autocomplete list, backdrop): a quick fade.
 - **Toast:** default cursor, no text selection.
 - `prefers-reduced-motion` turns all of it down to ~instant.
 
@@ -128,4 +127,4 @@ The total (value 28, bold) is the biggest thing on screen. The page title is sem
 
 ## Next topics
 
-Theming plan: `docs/superpowers/plans/2026-12-03-theming.md` (motion switch to shadcn's animations is its last task). Build approach picked: **A, one shared package** (theme.css + Svelte 5 components on bits-ui + playground, installed as a git dependency). Spec approved 2026-12-02: `docs/superpowers/specs/2026-12-02-design-system-design.md`. Implementation plan: `docs/superpowers/plans/2026-12-02-design-system-v1.md` (all 13 tasks done on branch `plan/design-system-v1`). The currency input is ATM-style. Package slug: `nyash-shared-design-system`.
+Theming plan: `docs/superpowers/plans/2026-12-03-theming.md` (all 9 tasks done, including the switch to shadcn's motion). Build approach picked: **A, one shared package** (theme.css + Svelte 5 components on bits-ui + playground, installed as a git dependency). Spec approved 2026-12-02: `docs/superpowers/specs/2026-12-02-design-system-design.md`. Implementation plan: `docs/superpowers/plans/2026-12-02-design-system-v1.md` (all 13 tasks done on branch `plan/design-system-v1`). The currency input is ATM-style. Package slug: `nyash-shared-design-system`.
