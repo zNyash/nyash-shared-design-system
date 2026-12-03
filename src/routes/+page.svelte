@@ -1,76 +1,87 @@
 <script lang="ts">
+	import Braces from '@lucide/svelte/icons/braces';
 	import Copy from '@lucide/svelte/icons/copy';
-	import { applyVars, Button, Card, DEFAULT_KNOBS, Input, resolveTheme, StatTile } from '#lib';
+	import Import from '@lucide/svelte/icons/import';
+	import { Button, Card, DEFAULT_KNOBS, Input, Modal, StatTile, type Knobs } from '#lib';
+	import { untrack } from 'svelte';
 	import Swatches from './_demo/Swatches.svelte';
+	import EditorPanel from './_editor/EditorPanel.svelte';
+	import { applyOverrides, exportCss, exportTheme, importCss, type Overrides } from './_editor/editor';
 
-	let settings = $state({ ...DEFAULT_KNOBS });
-	const vars = $derived(resolveTheme({ id: 'edit', label: 'Edit', knobs: settings }));
-	const css = $derived(`:root {\n${Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join('\n')}\n}`);
-	let copied = $state(false);
+	let overrides = $state<Overrides>({});
+	let tick = $state(0);
+	const css = $derived(exportCss(overrides));
 
-	$effect(() => applyVars(vars));
+	// Knobs as numbers, for the swatches' L and C readouts.
+	const knobs = $derived.by((): Knobs => {
+		const n = (k: keyof Knobs) => {
+			const v = parseFloat(overrides[`--${k}`] ?? '');
+			return Number.isFinite(v) ? v : DEFAULT_KNOBS[k];
+		};
+		return { hue: n('hue'), step: n('step'), k: n('k'), base: n('base') };
+	});
 
-	// The previews follow the sliders live.
+	// The page and both previews follow every edit live.
 	let phone = $state<HTMLIFrameElement>();
 	let desktop = $state<HTMLIFrameElement>();
-	const frameSrc = `/demo?hue=${DEFAULT_KNOBS.hue}&step=${DEFAULT_KNOBS.step}&k=${DEFAULT_KNOBS.k}`;
 	function resync() {
-		const message = { type: 'nsds-theme', settings: { ...settings } };
+		const message = { type: 'nsds-vars', vars: $state.snapshot(overrides) };
 		for (const f of [phone, desktop]) f?.contentWindow?.postMessage(message, location.origin);
 	}
-	$effect(resync);
+	$effect(() => {
+		applyOverrides(overrides);
+		resync();
+		untrack(() => tick++);
+	});
+	$effect(() => () => applyOverrides({}));
 
-	async function copy() {
-		await navigator.clipboard?.writeText(css).catch(() => {});
-		copied = true;
-		setTimeout(() => (copied = false), 1200);
+	let copied = $state('');
+	async function copy(what: 'css' | 'theme') {
+		const text = what === 'css' ? css : exportTheme(overrides, 'my-theme', 'My theme');
+		await navigator.clipboard?.writeText(text).catch(() => {});
+		copied = what;
+		setTimeout(() => (copied = ''), 1200);
 	}
 
-	const sliders = [
-		{ key: 'hue', label: 'Hue', min: 0, max: 360, step: 1 },
-		{ key: 'step', label: 'Step', min: 2, max: 8, step: 0.5 },
-		{ key: 'k', label: 'Chroma k', min: 0.0004, max: 0.0018, step: 0.0001 }
-	] as const;
+	let importing = $state(false);
+	let pasted = $state('');
+	function load() {
+		overrides = importCss(pasted);
+		pasted = '';
+		importing = false;
+	}
 </script>
 
-<svelte:head><title>Tuning · Nyash Shared Design System</title></svelte:head>
+<svelte:head><title>Theme editor · Nyash Shared Design System</title></svelte:head>
 
-<div class="sticky top-0 z-20 flex flex-wrap items-center gap-4 bg-crust px-6 py-2.5 shadow-bar">
-	<span class="text-card-title">Tuning</span>
-	{#each sliders as s (s.key)}
-		<label class="flex items-center gap-2 text-label text-muted">
-			{s.label}
-			<input
-				type="range"
-				aria-label={s.label}
-				min={s.min}
-				max={s.max}
-				step={s.step}
-				value={settings[s.key]}
-				oninput={(e) => (settings[s.key] = Number(e.currentTarget.value))}
-				class="w-36 accent-accent"
-			/>
-			<code class="w-12 font-mono text-[11px] text-text">{settings[s.key]}</code>
-		</label>
-	{/each}
-	<a href="/motion" class="ml-auto text-label text-accent">Motion →</a><a href="/gallery" class="text-label text-accent">Gallery →</a>
-</div>
+<div class="flex min-h-dvh">
+<aside class="sticky top-0 h-dvh w-80 shrink-0 overflow-y-auto bg-crust p-4 shadow-bar">
+	<EditorPanel bind:overrides {tick} />
+</aside>
 
-<main class="mx-auto flex max-w-[1200px] flex-col gap-8 p-6">
+<main class="flex min-w-0 flex-1 flex-col gap-8 p-6">
 	<section class="flex flex-col gap-3">
-		<div class="flex items-end justify-between gap-4">
+		<div class="flex flex-wrap items-end justify-between gap-4">
 			<div>
-				<h1 class="text-page-title">Tuning playground</h1>
-				<p class="text-caption text-muted">Drag the knobs, then paste this block into the app's CSS.</p>
+				<h1 class="text-page-title">Theme editor</h1>
+				<p class="text-caption text-muted">
+					Change anything on the left, then paste the CSS after the theme.css import in the app.
+					<a href="/gallery" class="text-accent">Gallery</a> · <a href="/motion" class="text-accent">Motion</a>
+				</p>
 			</div>
-			<Button variant="primary" icon={Copy} onclick={copy}>{copied ? 'Copied' : 'Copy CSS'}</Button>
+			<div class="flex flex-wrap gap-2">
+				<Button variant="ghost" onclick={() => (overrides = {})}>Reset all</Button>
+				<Button icon={Import} onclick={() => (importing = true)}>Import</Button>
+				<Button icon={Braces} onclick={() => copy('theme')}>{copied === 'theme' ? 'Copied' : 'Copy theme object'}</Button>
+				<Button variant="primary" icon={Copy} onclick={() => copy('css')}>{copied === 'css' ? 'Copied' : 'Copy CSS'}</Button>
+			</div>
 		</div>
 		<pre data-testid="theme-css" class="overflow-auto rounded-container bg-layer-1 p-3 font-mono text-[12px] leading-4">{css}</pre>
 	</section>
 
 	<section class="flex flex-col gap-3">
 		<h2 class="text-section-title">Layers and colors</h2>
-		<Swatches {settings} />
+		<Swatches settings={knobs} />
 	</section>
 
 	<section class="flex flex-col gap-3">
@@ -94,17 +105,31 @@
 			<iframe
 				bind:this={phone}
 				title="Phone preview"
-				src={frameSrc}
+				src="/demo"
 				onload={resync}
 				class="h-[720px] w-[360px] shrink-0 rounded-container bg-surface ring-1 ring-layer-4"
 			></iframe>
 			<iframe
 				bind:this={desktop}
 				title="Desktop preview"
-				src={frameSrc}
+				src="/demo"
 				onload={resync}
 				class="h-[720px] min-w-[800px] flex-1 rounded-container bg-surface ring-1 ring-layer-4"
 			></iframe>
 		</div>
 	</section>
 </main>
+</div>
+
+<Modal bind:open={importing} title="Import CSS">
+	<textarea
+		aria-label="CSS to import"
+		bind:value={pasted}
+		rows="10"
+		placeholder=":root {'{'} --hue: 250; … {'}'}"
+		class="w-full rounded-control bg-layer-3 p-2 font-mono text-[12px] text-text outline-none focus:ring-1 focus:ring-accent"
+	></textarea>
+	{#snippet footer()}
+		<Button variant="primary" onclick={load}>Load</Button>
+	{/snippet}
+</Modal>

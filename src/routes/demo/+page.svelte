@@ -6,23 +6,16 @@
 	import Settings from '@lucide/svelte/icons/settings';
 	import Trash from '@lucide/svelte/icons/trash-2';
 	import { page } from '$app/state';
-	import { applyVars, AppShell, Button, Card, DEFAULT_KNOBS, Menu, PageHeader, resolveTheme, Select, type Knobs } from '#lib';
+	import { AppShell, Button, Card, Menu, PageHeader, Select } from '#lib';
+	import { applyOverrides } from '../_editor/editor';
 	import Analytics from '../_demo/Analytics.svelte';
 	import NewEntry from '../_demo/NewEntry.svelte';
 	import TrackerHome from '../_demo/TrackerHome.svelte';
 
-	// The playground drives this page (inside an iframe) through ?hue=&step=&k= and postMessage.
-	const applyTheme = (knobs: Knobs) => applyVars(resolveTheme({ id: 'demo', label: 'Demo', knobs }));
-	function fromUrl(): Knobs {
-		const q = page.url.searchParams;
-		const n = (k: keyof Knobs) => (q.has(k) ? Number(q.get(k)) : DEFAULT_KNOBS[k]);
-		return { hue: n('hue'), step: n('step'), k: n('k'), base: n('base') };
-	}
-
+	// The theme editor drives this page (inside an iframe) through postMessage.
 	$effect(() => {
-		applyTheme(fromUrl());
 		const onMessage = (e: MessageEvent) => {
-			if (e.origin === location.origin && e.data?.type === 'nsds-theme') applyTheme(e.data.settings);
+			if (e.origin === location.origin && e.data?.type === 'nsds-vars') applyOverrides(e.data.vars);
 		};
 		addEventListener('message', onMessage);
 		return () => removeEventListener('message', onMessage);
