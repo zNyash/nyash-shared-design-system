@@ -14,6 +14,15 @@
 			caption="Shopping · Credit · 1/10"
 			amount="R$ 389,90"
 		/>
+		<ListRow
+			data-testid="note-row"
+			icon="99"
+			tone="cat-3"
+			title="Pra casa depois do trabalho e do mercado"
+			titleNote="99"
+			caption="Transport · Credit"
+			amount="R$ 31,90"
+		/>
 		<ListRow data-testid="static-row" icon="Uber" tone="cat-3" title="Uber" amount="R$ 23,40" />
 	</ListGroup>
 </div>

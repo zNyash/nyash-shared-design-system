@@ -6,6 +6,8 @@
 
 	type Props = {
 		title: string;
+		/** Secondary bit shown muted after the title, on the same line (e.g. the place). */
+		titleNote?: string;
 		caption?: string;
 		amount?: string;
 		/** A string shows its first letter; a component is a Lucide icon. */
@@ -23,6 +25,7 @@
 
 	let {
 		title,
+		titleNote,
 		caption,
 		amount,
 		icon,
@@ -66,7 +69,10 @@
 		</span>
 	{/if}
 	<span class="flex min-w-0 flex-col">
-		<span class="truncate text-title text-text">{title}</span>
+		<span class="flex min-w-0 items-baseline gap-1">
+			<span class="min-w-0 truncate text-title text-text">{title}</span>
+			{#if titleNote}<span class="max-w-1/2 shrink-0 truncate text-title text-muted">· {titleNote}</span>{/if}
+		</span>
 		{#if caption}<span class="truncate text-subtitle text-muted">{caption}</span>{/if}
 	</span>
 	<span class="flex items-center gap-2">
